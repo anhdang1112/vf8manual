@@ -24,6 +24,7 @@ function groupView(gi) {
   if (!g) return homeView();
   app.innerHTML = `<a class="back" href="#/">‹ Trang chủ</a>
     <header class="ghead g${gi}"><span>${GROUP_META[gi].ic}</span><div><h1>${esc(g.name)}</h1><p>${esc(GROUP_META[gi].desc)}</p></div></header>
+    ${/ADAS/.test(g.name) ? adasBanner() : ""}
     <div class="grid g${gi}">${g.topics.map(t => {
       const f = topicFig(t);
       return `<a class="tile" href="#/topic/${t.id}"><div class="timg">${f ? `<img src="${thumb(f)}" alt="" loading="lazy">` : `<span class="big">${t.ic}</span>`}<span class="ic">${t.ic}</span></div><span class="tt">${esc(t.t)}</span></a>`;
@@ -42,6 +43,7 @@ function openMenu() {
     <div class="mtop"><b>Menu</b><button class="mclose" aria-label="Đóng menu">✕</button></div>
     <a class="mitem" href="#/">🏠 Trang chủ</a>
     <a class="mitem" href="#/start">🚀 Mới lái xe? Bắt đầu từ đây</a>
+    <a class="mitem" href="#/adas">🧠 Hiểu ADAS cho người mới</a>
     <a class="mitem hot" href="#/errors">🛠️ Lỗi thường gặp <small>${ERRS.length || ""}</small></a>
     ${TOPIC_GROUPS.map((g, gi) => `<details class="mgrp g${gi}"><summary>${GROUP_META[gi].ic} ${esc(g.name)} <small>${g.topics.length}</small></summary>
       ${g.topics.map(t => `<a class="mlink" href="#/topic/${t.id}">${t.ic} ${esc(t.t)}</a>`).join("")}</details>`).join("")}

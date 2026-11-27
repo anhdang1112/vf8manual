@@ -1,0 +1,851 @@
+{
+ "sits": [
+  {
+   "id": "road",
+   "ic": "🛣️",
+   "t": "Đi cao tốc, đường dài, đường tối",
+   "d": "Bạn chủ động bật khi cần"
+  },
+  {
+   "id": "always",
+   "ic": "🛡️",
+   "t": "Luôn chạy ngầm bảo vệ bạn",
+   "d": "Tự hoạt động, chỉ nên kiểm tra đang bật"
+  },
+  {
+   "id": "park",
+   "ic": "🅿️",
+   "t": "Đỗ xe, lùi xe, mở cửa",
+   "d": "Tự bật khi vào số R hoặc xe dừng"
+  }
+ ],
+ "cards": [
+  {
+   "id": "acc",
+   "name": "Kiểm soát hành trình thích ứng",
+   "abbr": "ACC",
+   "ic": "🚗",
+   "sit": "road",
+   "mode": "on",
+   "equip": false,
+   "tag": "Tự ga, tự phanh, giữ khoảng cách với xe trước",
+   "what": "Bạn đặt tốc độ và khoảng cách, xe tự ga và tự phanh để bám theo xe phía trước. Đường trống thì xe chạy đúng tốc độ đã đặt. Khi kẹt xe, xe có thể dừng hẳn rồi đi tiếp (chế độ Dừng & Đi). Hệ thống dùng camera và radar phía trước.",
+   "why": "Đỡ mỏi chân khi đi đường dài hoặc đi theo dòng xe, xe tự giữ khoảng cách an toàn.",
+   "how": [
+    "Bật: gạt cần số bên phải xuống 1 nấc. Tốc độ đặt hiện màu xanh lam, xe phía trước được làm nổi bật trên màn hình.",
+    "Đổi tốc độ: con lăn bên trái, đẩy lên để tăng, kéo xuống để giảm (mỗi lần 1 đơn vị, giữ để đổi 5 đơn vị). Hoặc đạp ga tới tốc độ muốn rồi gạt cần xuống để lưu.",
+    "Đổi khoảng cách: nút bên phải để xa hơn, nút bên trái để gần hơn.",
+    "Tạm tắt: gạt cần số vào trong hoặc đạp phanh.",
+    "Bật lại với tốc độ cũ: gạt cần số ra ngoài (nút Tiếp tục)."
+   ],
+   "nums": [
+    [
+     "Tốc độ đặt",
+     "20–150 km/h"
+    ],
+    [
+     "Lần bật đầu, không có xe trước",
+     "phải chạy 20–150 km/h"
+    ],
+    [
+     "Dừng dưới 3 giây",
+     "xe tự đi tiếp"
+    ],
+    [
+     "Dừng 3 giây – 5 phút",
+     "bạn đạp ga hoặc gạt cần để đi"
+    ],
+    [
+     "Dừng quá 5 phút",
+     "tự kéo phanh đỗ điện tử"
+    ]
+   ],
+   "off": [
+    "Bạn gạt cần vào trong hoặc đạp phanh",
+    "Bạn ghi đè (tự đạp ga) quá 15 phút",
+    "Xe chạy quá 150 km/h",
+    "Hệ thống gặp lỗi",
+    "Camera trước hoặc radar bị che"
+   ],
+   "nodetect": "ACC không phanh cho người đi bộ, động vật, gờ giảm tốc, xe chạy ngược chiều, xe cắt ngang. Có thể không thấy vật đứng yên hoặc xe hai bánh chỉ nằm một phần trong làn.",
+   "avoid": [
+    "Phố đông, nhiều loại xe",
+    "Đường nhiều khúc cua liên tiếp",
+    "Đường xấu, trơn, quá gồ ghề, dốc trên 20%",
+    "Lối ra cao tốc, khu đang thi công",
+    "Khi kéo xe khác",
+    "Mưa lớn, sương mù, băng giá, đường nhiều sỏi"
+   ],
+   "tip": "Khi chạy nhanh nên chọn khoảng cách bám xa hơn. Luôn giữ tay trên vô lăng và sẵn sàng phanh: ACC không thay bạn tránh va chạm.",
+   "src": [
+    172,
+    176,
+    177,
+    178,
+    179,
+    180,
+    186
+   ],
+   "errk": [
+    "gạt cần để bật/tắt ADAS",
+    "phanh ảo trên cao tốc",
+    "bật ADAS đi cao tốc",
+    "có ga tự động thích ứng (ACC)"
+   ]
+  },
+  {
+   "id": "tsr",
+   "name": "Nhận diện biển báo giao thông",
+   "abbr": "TSR",
+   "ic": "🚸",
+   "sit": "road",
+   "mode": "on",
+   "equip": true,
+   "tag": "Đọc biển báo, hiện giới hạn tốc độ lên màn hình",
+   "what": "Camera trên kính chắn gió đọc biển báo phía trước (giới hạn tốc độ, cấm vào, khu dân cư, cao tốc…) rồi hiện biểu tượng biển trên màn hình. TSR chỉ hiển thị, không tự giảm tốc. Muốn xe tự chỉnh tốc độ theo biển thì bật thêm ISA.",
+   "why": "Biết giới hạn tốc độ hiện tại kể cả khi lỡ không nhìn thấy biển.",
+   "how": [
+    "Bật/tắt TSR: bấm ADAS trên màn hình (hoặc Thư viện ứng dụng > Trợ lái) > Hỗ trợ lái xe > Tốc độ > Nhận diện biển báo giao thông (TSR) > ON/OFF. Cách nhanh: Truy cập nhanh > TSR.",
+    "Cảnh báo quá tốc độ (SLW): cùng màn hình Tốc độ > Cảnh báo giới hạn tốc độ (SLW) > ON/OFF. Có nút bật/tắt âm báo và nút +/- để cho phép vượt giới hạn một mức nhất định trước khi cảnh báo."
+   ],
+   "nums": [
+    [
+     "Hiển thị ở",
+     "màn hình thông tin giải trí"
+    ],
+    [
+     "Cần để chạy tốt",
+     "GPS và Internet"
+    ]
+   ],
+   "off": [],
+   "nodetect": "Có thể đọc sai hoặc không đọc được khi: mưa lớn, sương mù, bị chói nắng hoặc đèn xe ngược chiều, chạy nhanh, camera bẩn hoặc dán đề can, biển bị che, hỏng, cong, không đúng chuẩn, biển trên bảng điện tử, đường đã đổi mà bản đồ chưa cập nhật.",
+   "avoid": [],
+   "tip": "Đây là tính năng có thể không có trên mọi xe hoặc mọi khu vực. Luôn tự nhìn biển báo, đừng chỉ tin vào màn hình.",
+   "src": [
+    187,
+    188,
+    190,
+    191,
+    192
+   ],
+   "errk": [
+    "Nhận diện biển hạn chế tốc độ"
+   ]
+  },
+  {
+   "id": "isa",
+   "name": "Điều chỉnh tốc độ thông minh",
+   "abbr": "ISA",
+   "ic": "🎚️",
+   "sit": "road",
+   "mode": "on",
+   "equip": true,
+   "tag": "ACC tự đổi tốc độ theo biển báo khi bạn xác nhận",
+   "what": "Đi kèm ACC hoặc Trợ lái cao tốc. Khi camera đọc được biển giới hạn tốc độ mới, bạn nhấn nhanh con lăn bên trái để xác nhận, xe đổi tốc độ đặt theo biển. ISA không chạy một mình và cần TSR đang bật.",
+   "why": "Khỏi phải tự lăn con lăn chỉnh tốc độ mỗi lần qua biển mới.",
+   "how": [
+    "Bật TSR trước.",
+    "Bật ISA: bấm ADAS trên màn hình (hoặc Thư viện ứng dụng > Trợ lái) > Hỗ trợ lái xe > Tốc độ > Trợ tốc thông minh (ISA) > ON/OFF.",
+    "Khi đang chạy ACC và màn hình báo giới hạn tốc độ mới: nhấn nhanh con lăn bên trái để xe theo tốc độ mới."
+   ],
+   "nums": [
+    [
+     "Không hoạt động khi",
+     "biển và tốc độ đặt lệch nhau quá 50 km/h"
+    ],
+    [
+     "Cần",
+     "TSR bật, GPS và Internet"
+    ]
+   ],
+   "off": [
+    "Mất GPS hoặc Internet có thể làm ISA tạm ngừng",
+    "TSR không đọc được biển (thời tiết xấu, camera bẩn, chói nắng)"
+   ],
+   "nodetect": "",
+   "avoid": [],
+   "tip": "Xuống dốc tốc độ xe vẫn có thể tăng quá tốc độ đặt. Bạn vẫn là người chịu trách nhiệm giữ đúng tốc độ.",
+   "src": [
+    193,
+    194,
+    195
+   ],
+   "errk": [
+    "Nhận diện biển hạn chế tốc độ"
+   ]
+  },
+  {
+   "id": "hwa",
+   "name": "Trợ lái trên cao tốc",
+   "abbr": "HWA",
+   "ic": "🛣️",
+   "sit": "road",
+   "mode": "on",
+   "equip": true,
+   "tag": "ACC + tự đánh lái nhẹ để giữ xe giữa làn",
+   "what": "Gồm ACC (tự ga, tự phanh theo xe trước) cộng thêm việc tự đánh lái nhẹ để giữ xe ở giữa làn. Dành cho cao tốc và đường có dải phân cách cứng. Khi xe chạy dưới 60 km/h (kẹt xe), nó tự chuyển sang Trợ lái khi ùn tắc (TJA), không cần bật riêng.",
+   "why": "Đỡ mệt nhất khi đi cao tốc dài hoặc bò trong dòng xe kẹt, xe tự giữ làn và giữ khoảng cách.",
+   "how": [
+    "Vào số D. Khi hệ thống sẵn sàng, nền làn đường và vạch kẻ làn trên màn hình hiện màu xám (Chờ), xe phải nhận ra cả hai vạch làn.",
+    "Bật: gạt cần điều khiển xuống hết hành trình (ACC chỉ gạt 1 nấc). Làn đường và vạch kẻ chuyển sang xanh dương.",
+    "Đổi tốc độ: con lăn bên trái (giữ để đổi nhanh). Đổi khoảng cách: nút phải để xa hơn, nút trái để gần hơn.",
+    "Tắt: đạp phanh hoặc đẩy cần vào trong (Hủy). Khi tắt, cả đánh lái và ga phanh tự động đều dừng, bạn phải lái ngay."
+   ],
+   "nums": [
+    [
+     "Tốc độ hoạt động",
+     "0–150 km/h"
+    ],
+    [
+     "Bề rộng làn",
+     "2,5–5,5 m"
+    ],
+    [
+     "Trợ lái ùn tắc (TJA)",
+     "dưới 60 km/h"
+    ],
+    [
+     "Kẹt xe, dừng quá 3 giây",
+     "kéo cần ra ngoài hoặc đạp ga"
+    ],
+    [
+     "Dừng quá 5 phút",
+     "TJA tắt, kéo phanh đỗ"
+    ]
+   ],
+   "off": [
+    "Làn đường chuyển xám, ô tốc độ vẫn xanh, có tiếng bíp ngắn: chỉ còn ACC, xe KHÔNG còn tự đánh lái, bạn phải cầm lái ngay",
+    "Đạp phanh hoặc đẩy cần vào trong: tắt hẳn",
+    "Hệ thống lỗi hoặc không còn đủ điều kiện: tự tắt"
+   ],
+   "nodetect": "Bạn phải tự lái khi vạch kẻ mờ, mất hoặc bị che, qua khu thi công hoặc vạch tạm, khúc cua gắt, chỗ nhập hoặc tách làn, giao lộ, trạm thu phí, lối vào và ra cao tốc. Xe có thể bị lệch làn khi chạy nhanh hoặc vào cua.",
+   "avoid": [
+    "Đường không có dải phân cách cứng",
+    "Khi kéo rơ-moóc hay xe khác",
+    "Vô lăng có bọc, vì có thể làm cảm biến không nhận ra tay"
+   ],
+   "tip": "Đây không phải xe tự lái. Luôn để tay trên vô lăng: xe dùng cảm biến trên vô lăng để biết bạn còn cầm lái.",
+   "src": [
+    196,
+    197,
+    198,
+    200,
+    201,
+    202,
+    203
+   ],
+   "errk": [
+    "gạt cần để bật/tắt ADAS",
+    "phanh ảo trên cao tốc",
+    "bật ADAS đi cao tốc"
+   ]
+  },
+  {
+   "id": "aesa",
+   "name": "Hỗ trợ dừng khẩn cấp tự động",
+   "abbr": "AESA",
+   "ic": "🆘",
+   "sit": "road",
+   "mode": "auto",
+   "equip": false,
+   "tag": "Bạn bỏ tay khỏi vô lăng quá lâu thì xe tự dừng trong làn",
+   "what": "Một phần của Trợ lái cao tốc. Nếu bạn bỏ tay khỏi vô lăng quá 40 giây (ví dụ bị ngất), xe bật đèn khẩn cấp, giữ trong làn và phanh từ từ đến khi dừng hẳn. Xe không tự tấp vào lề.",
+   "why": "Phòng trường hợp người lái đột ngột không còn điều khiển được xe khi đang chạy trên cao tốc.",
+   "how": [
+    "Không cần bật: tự hoạt động khi Trợ lái cao tốc đang chạy, và không tắt riêng được.",
+    "Muốn hủy khi xe đang tự giảm tốc: đạp phanh, đạp ga hoặc đặt tay lên vô lăng."
+   ],
+   "nums": [
+    [
+     "Kích hoạt khi",
+     "không có tay trên vô lăng quá 40 giây"
+    ]
+   ],
+   "off": [],
+   "nodetect": "",
+   "avoid": [],
+   "after": "Sau khi xe dừng: tự gọi eCall, kéo phanh đỗ điện tử, mở khóa cửa, rồi AESA tắt.",
+   "tip": "Không dùng AESA như một cách dừng xe bình thường.",
+   "src": [
+    204,
+    205
+   ],
+   "errk": []
+  },
+  {
+   "id": "lane",
+   "name": "Hỗ trợ làn đường",
+   "abbr": "LDW · LKA · ELK",
+   "ic": "↔️",
+   "sit": "road",
+   "mode": "auto",
+   "equip": false,
+   "tag": "Cảnh báo và kéo vô lăng khi xe lệch làn",
+   "what": "Camera trên kính chắn gió nhìn vạch kẻ làn. Gồm 3 mức: LDW chỉ cảnh báo (vạch vàng, kêu, rung vô lăng) khi xe lệch làn; LKA tự đánh lái nhẹ một lần để đưa xe về làn; ELK can thiệp vô lăng khi xe sắp lao ra mép đường, lấn sang làn ngược chiều hoặc va vào xe đang vượt ở làn bên.",
+   "why": "Phòng lúc mất tập trung hoặc buồn ngủ để xe trôi khỏi làn.",
+   "how": [
+    "Bấm ADAS trên màn hình (hoặc Thư viện ứng dụng > Hỗ trợ lái xe) > Hỗ trợ lái xe > Làn đường.",
+    "Bật/tắt Hỗ trợ làn đường (LA). Khi đã bật: nút Hỗ trợ đánh lái (bật thì có LKA, tắt thì chỉ còn cảnh báo LDW), nút chuông cảnh báo, nút rung vô lăng, độ nhạy Thấp/Trung bình/Cao.",
+    "ELK bật/tắt riêng ở cùng màn hình, có chọn âm thanh hoặc rung.",
+    "Muốn chuyển làn thì bật xi-nhan, hệ thống sẽ không cản."
+   ],
+   "nums": [
+    [
+     "Tốc độ hoạt động",
+     "khoảng 60–150 km/h"
+    ],
+    [
+     "Sau mỗi lần khởi động",
+     "thường tự bật lại (tùy thị trường, hồ sơ)"
+    ]
+   ],
+   "off": [
+    "Chạy dưới khoảng 60 km/h hoặc trên 150 km/h",
+    "Bật xi-nhan, bật đèn khẩn cấp",
+    "Mất vạch làn hoặc vạch không rõ",
+    "Bạn đánh lái mạnh",
+    "ABS, ESC hoặc AEB đang can thiệp; TCS không khả dụng",
+    "Đang dùng Trợ lái cao tốc (ELK tắt)",
+    "Lốp quá non, cốp hoặc nắp ca-pô đang mở, kéo rơ-moóc, không ở số D"
+   ],
+   "nodetect": "Dễ sai ở khu thi công, giao lộ (vạch mất đột ngột), gần trạm thu phí hay vỉa hè, vạch mờ hoặc cùng màu mặt đường, mối nối mặt đường giống vạch, làn quá rộng hoặc quá hẹp, vào cua nhanh, trời mưa, sương mù, camera bẩn hoặc bị chói.",
+   "avoid": [
+    "Đường trơn trượt (HDSD khuyên tắt)",
+    "Khi kéo rơ-moóc"
+   ],
+   "tip": "Hệ thống không lái liên tục, chỉ chỉnh một lần khi xe lệch. Tay vẫn phải lái. Nếu thấy vô lăng bị kéo khó chịu, có thể tắt Hỗ trợ đánh lái để chỉ còn cảnh báo.",
+   "src": [
+    206,
+    207,
+    208,
+    209,
+    211,
+    212,
+    213,
+    214,
+    215
+   ],
+   "errk": [
+    "không nhận diện được làn đường",
+    "giữ làn giằng vô lăng",
+    "có ga tự động thích ứng (ACC) và giữ làn"
+   ]
+  },
+  {
+   "id": "aeb",
+   "name": "Phanh khẩn cấp tự động phía trước",
+   "abbr": "F-AEB",
+   "ic": "🛑",
+   "sit": "always",
+   "mode": "auto",
+   "equip": false,
+   "tag": "Tự phanh mạnh khi sắp đâm xe hoặc người phía trước",
+   "what": "Khi xe sắp đâm vào ô tô hoặc người đi bộ phía trước mà bạn phản ứng chậm hoặc không phản ứng, xe tự phanh mạnh để giảm mức độ va chạm. Nếu bạn cũng đạp phanh, xe dùng lực phanh mạnh hơn trong hai bên.",
+   "why": "Lớp bảo vệ cuối cùng khi đi phố, lỡ nhìn đi chỗ khác một giây.",
+   "how": [
+    "Bấm ADAS trên màn hình (hoặc Thư viện ứng dụng > Trợ lái) > Phòng tránh va chạm > cuộn tới Phanh khẩn cấp tự động (AEB) > bật Phía trước.",
+    "Kiểm tra ngay khi nhận xe hoặc tạo hồ sơ người dùng mới: hồ sơ mới để F-AEB ở trạng thái TẮT. Khi F-AEB tắt, màn hình lái có đèn báo.",
+    "Cài đặt được lưu theo hồ sơ người dùng."
+   ],
+   "nums": [
+    [
+     "Hiệu quả trong dải",
+     "10–60 km/h"
+    ],
+    [
+     "Không tắt được khi",
+     "xe chạy trên 10 km/h"
+    ]
+   ],
+   "off": [
+    "Bạn đạp ga hoặc đánh lái nhanh: giảm hoặc hủy phanh",
+    "Bạn đạp phanh: mức can thiệp có thể giảm",
+    "Hệ thống thấy hết nguy cơ"
+   ],
+   "nodetect": "Không phanh cho xe cắt ngang, xe ngược chiều, xe cùng chiều chạy trên 25 km/h, va chạm hai bên hông. Không hoạt động ban đêm. Kém khi mưa, sương mù, bụi, chói nắng, thiếu sáng, người hoặc xe bị che, đột ngột lao ra, xe tải, xe buýt, khúc cua gấp.",
+   "avoid": [
+    "Khi kéo rơ-moóc"
+   ],
+   "tip": "Mở cài đặt kiểm tra F-AEB đang BẬT. Đừng thử nghiệm bằng cách lao vào vật cản: hệ thống chỉ giảm mức độ va chạm, không đảm bảo tránh được.",
+   "src": [
+    216,
+    217
+   ],
+   "errk": [
+    "phanh khẩn cấp dúi dụi"
+   ],
+   "flag": "Hồ sơ mới: đang TẮT"
+  },
+  {
+   "id": "fcw",
+   "name": "Cảnh báo va chạm phía trước",
+   "abbr": "FCW",
+   "ic": "⚠️",
+   "sit": "always",
+   "mode": "auto",
+   "equip": false,
+   "tag": "Kêu và hiện cảnh báo khi sắp đâm vào phía trước",
+   "what": "Dùng radar và camera đo khoảng cách tới ô tô, xe máy, người đi bộ, xe đạp phía trước. Khi gần quá thì hiện cảnh báo khoảng cách; khi có nguy cơ đâm thì hiện biểu tượng FCW và kêu liên tục. FCW chỉ cảnh báo, không tự phanh hay đánh lái.",
+   "why": "Báo sớm để bạn tự phanh trước khi xe phải phanh khẩn cấp.",
+   "how": [
+    "Thường tự bật sau mỗi lần bật xe (tùy thị trường, hồ sơ). Khi F-AEB bật thì FCW cũng tự bật.",
+    "Chỉnh: bấm ADAS trên màn hình (hoặc Thư viện ứng dụng > Trợ lái) > Phòng tránh va chạm > Cảnh báo va chạm phía trước (FCW), chọn độ nhạy Thấp/Trung bình/Cao."
+   ],
+   "nums": [
+    [
+     "Hiệu quả trong dải",
+     "10–60 km/h"
+    ],
+    [
+     "Không tắt được khi",
+     "xe chạy trên 10 km/h"
+    ]
+   ],
+   "off": [],
+   "nodetect": "Không cảnh báo xe cắt ngang, xe ngược chiều, xe cùng chiều trên 25 km/h, xe máy cắt ngang trên 25 km/h. Khó thấy vật thấp, hẹp (dây chắn, cọc, rào), vật treo, vật nhô ra, vật bằng vải.",
+   "avoid": [],
+   "tip": "Cảm biến bẩn hoặc lệch có thể làm xe kêu nhầm. Giữ radar và camera sạch, không dán gì phía trước chúng.",
+   "src": [
+    218,
+    219,
+    220
+   ],
+   "errk": []
+  },
+  {
+   "id": "bsd",
+   "name": "Cảnh báo điểm mù",
+   "abbr": "BSD",
+   "ic": "👁️",
+   "sit": "always",
+   "mode": "auto",
+   "equip": false,
+   "tag": "Đèn trên gương sáng khi có xe trong điểm mù",
+   "what": "Radar phía sau theo dõi hai làn bên cạnh. Có xe trong điểm mù hoặc xe lao nhanh từ phía sau tới thì đèn LED trên gương bên đó sáng. Nếu lúc đó bạn bật xi-nhan chuyển làn, đèn nhấp nháy và kêu. BSD chỉ cảnh báo, không kéo vô lăng.",
+   "why": "Đỡ nguy hiểm nhất khi chuyển làn, nhất là với xe máy len vào điểm mù.",
+   "how": [
+    "Tự bật sau mỗi lần khởi động (tùy thị trường, hồ sơ).",
+    "Bật/tắt và âm báo: bấm ADAS trên màn hình (hoặc Thư viện ứng dụng > Trợ lái) > Phòng tránh va chạm > cuộn tới Cảnh báo điểm mù (BSD)."
+   ],
+   "nums": [
+    [
+     "Tự hoạt động từ",
+     "20 km/h"
+    ],
+    [
+     "Khi bạn đang vượt xe khác",
+     "chỉ cảnh báo nếu chênh tốc độ dưới 15 km/h"
+    ]
+   ],
+   "off": [],
+   "nodetect": "Có thể sót khi mưa lớn, sương mù, đường ướt, bùn bám cản sau, xe kia chạy gần bằng tốc độ hoặc chênh rất nhiều, đường đồi dốc liên tục, làn rộng, xe ngược chiều, vào cua gắt, vượt ở tốc độ cao. Có thể kêu nhầm khi đi sát lan can, tường, xe đỗ, hoặc khi lắp giá chở xe đạp phía sau.",
+   "avoid": [],
+   "tip": "Đèn trên gương không sáng chưa chắc là an toàn. Vẫn ngoái nhìn và xem gương trước khi chuyển làn.",
+   "src": [
+    221,
+    222,
+    223,
+    224
+   ],
+   "errk": [
+    "Cảnh báo va chạm phía đuôi"
+   ]
+  },
+  {
+   "id": "rcta",
+   "name": "Cảnh báo phương tiện cắt ngang phía sau",
+   "abbr": "RCTA",
+   "ic": "↩️",
+   "sit": "park",
+   "mode": "auto",
+   "equip": false,
+   "tag": "Báo khi đang lùi mà có xe hoặc người đi ngang phía sau",
+   "what": "Khi bạn lùi xe ra khỏi chỗ đỗ, radar ở hai góc sau phát hiện ô tô, xe máy, xe đạp, người đi bộ đang đi ngang tới. Cảnh báo hiện bên trái hoặc phải trên hình camera lùi, đèn gương bên đó sáng; nguy cơ tăng thì nhấp nháy và kêu. Chỉ cảnh báo, không tự phanh.",
+   "why": "Lùi ra từ chỗ đỗ bị xe khác che tầm nhìn là tình huống người mới hay va quẹt.",
+   "how": [
+    "Tự bật sau mỗi lần khởi động.",
+    "Bật/tắt: bấm ADAS trên màn hình (hoặc Thư viện ứng dụng > Trợ lái) > Phòng tránh va chạm > cuộn tới Cảnh báo phương tiện cắt ngang (CTA) > Phía sau."
+   ],
+   "nums": [
+    [
+     "Hoạt động khi",
+     "số R hoặc N, dưới 18 km/h"
+    ]
+   ],
+   "off": [],
+   "nodetect": "Không báo vật đứng yên (cột, thùng rác…). Người đi bộ có thể không được phát hiện tùy dáng người và quần áo. Không báo khi đỗ song song hoặc lùi quá sâu bị xe bên cạnh che. Có thể sót xe lao tới rất nhanh. Tiếng kêu có thể không nghe thấy chỗ ồn.",
+   "avoid": [],
+   "tip": "Lùi thật chậm và nhìn cả gương lẫn camera. Giữ cảm biến và camera phía sau sạch.",
+   "src": [
+    225,
+    226,
+    227,
+    228,
+    230
+   ],
+   "errk": [
+    "cảnh báo phương tiện cắt ngang 'ảo'"
+   ]
+  },
+  {
+   "id": "dow",
+   "name": "Cảnh báo mở cửa",
+   "abbr": "DOW",
+   "ic": "🚪",
+   "sit": "park",
+   "mode": "auto",
+   "equip": false,
+   "tag": "Báo khi mở cửa mà có xe đang lao tới từ phía sau",
+   "what": "Khi xe đã dừng, radar ở cản sau phát hiện xe đang tới từ phía sau. Đèn trên gương bên đó sáng; nếu ai mở cửa bên đó, đèn nhấp nháy và có tiếng kêu (có thể kèm đèn trong xe). Báo cho tất cả mọi người trong xe.",
+   "why": "Tránh mở cửa đúng lúc xe máy, xe đạp phóng tới, rất hay gặp khi đỗ bên đường.",
+   "how": [
+    "Mặc định ở chế độ Chỉ cảnh báo sau mỗi lần khởi động.",
+    "Bật/tắt: bấm ADAS trên màn hình (hoặc Thư viện ứng dụng > Trợ lái) > Phòng tránh va chạm > cuộn tới Cảnh báo mở cửa (DOW)."
+   ],
+   "nums": [
+    [
+     "Xe bạn",
+     "dưới 1,8 km/h (đã dừng)"
+    ],
+    [
+     "Xe phía sau tới",
+     "nhanh hơn 6,84 km/h"
+    ],
+    [
+     "Vẫn chạy sau khi tắt xe",
+     "khoảng 30 phút"
+    ]
+   ],
+   "off": [],
+   "nodetect": "Không báo vật đứng yên. Có thể sót khi mưa lớn, bùn bám cản sau, nhiều xe tới sát nhau. Có thể kêu nhầm khi đỗ sát tường, lan can, xe khác.",
+   "avoid": [],
+   "tip": "Nhắc người ngồi sau nhìn gương hoặc ngoái lại trước khi mở cửa, nhất là trẻ em.",
+   "src": [
+    231,
+    232,
+    233,
+    235
+   ],
+   "errk": []
+  },
+  {
+   "id": "pa",
+   "name": "Cảm biến hỗ trợ đỗ xe",
+   "abbr": "PA",
+   "ic": "📡",
+   "sit": "park",
+   "mode": "auto",
+   "equip": false,
+   "tag": "Kêu bíp nhanh dần khi gần vật cản trước hoặc sau",
+   "what": "Cảm biến ở cản trước và cản sau báo vật cản gần, kể cả vỉa hè. Màn hình tô sáng phía có vật cản, chuyển từ vàng sang đỏ khi tới gần; tiếng bíp nhanh dần, rất gần thì kêu liên tục.",
+   "why": "Biết còn cách tường, cột, xe khác bao xa khi đỗ trong chỗ chật.",
+   "how": [
+    "Phía trước: tự bật khi ở số D và chạy dưới 10 km/h, tự ngắt khi trên 15 km/h (nếu xe có trang bị).",
+    "Phía sau: tự bật khi vào số R hoặc khi xe trôi lùi.",
+    "Bật/tắt cả hệ thống: bấm ADAS trên màn hình (hoặc Thư viện ứng dụng > Trợ lái) > Hỗ trợ nâng cao > Hỗ trợ đỗ xe (PA).",
+    "Tắt tiếng tạm thời: bấm biểu tượng tắt tiếng hiện trên màn hình lái khi hệ thống đang chạy."
+   ],
+   "nums": [
+    [
+     "Trước bật",
+     "số D, dưới 10 km/h"
+    ],
+    [
+     "Trước ngắt",
+     "trên 15 km/h"
+    ],
+    [
+     "Sau bật",
+     "số R hoặc xe trôi lùi"
+    ]
+   ],
+   "off": [
+    "Chế độ rửa xe đang bật: tạm tắt mà không báo",
+    "Xe đứng yên hoặc chạy rất chậm: âm báo tự tắt tiếng"
+   ],
+   "nodetect": "Không thấy ổ gà, rãnh, miệng cống; vật thấp có thể không được phát hiện và làm xước cản dưới. Bề mặt mềm, vật nghiêng, quần áo có thể làm cảm biến không nhận ra. Có thể kêu nhầm trên đường sỏi, đường ray, lá rụng, đường ngập, lên xuống dốc, mưa lớn, kẹt xe, gió mạnh, đi cạnh xe tải, hoặc khi lắp thêm ốp bảo vệ cản.",
+   "avoid": [],
+   "tip": "Đây không phải hệ thống an toàn, chỉ hỗ trợ đỗ xe. Không xịt nước áp lực cao thẳng vào cảm biến; cảm biến bẩn thì lau sạch.",
+   "src": [
+    236,
+    239,
+    240,
+    241,
+    242,
+    243
+   ],
+   "errk": [
+    "Tiến chậm vào tường lúc đỗ xe"
+   ]
+  },
+  {
+   "id": "cam",
+   "name": "Camera lùi",
+   "abbr": "",
+   "ic": "📷",
+   "sit": "park",
+   "mode": "auto",
+   "equip": false,
+   "tag": "Hình phía sau xe kèm vạch hướng dẫn theo vô lăng",
+   "what": "Camera trên biển số sau hiện hình phía sau lên màn hình giải trí. Vạch hướng dẫn cong theo góc vô lăng để bạn thấy xe sẽ lùi về đâu. Cảm biến đỗ xe phía sau chạy cùng lúc.",
+   "why": "Lùi chuồng, lùi vào chỗ đỗ dễ hơn nhiều.",
+   "how": [
+    "Tự bật khi vào số R. Mở tay: bấm biểu tượng Camera trong Thư viện ứng dụng.",
+    "Tự tắt khi ra khỏi số R, hoặc khi chạy số D từ 15 km/h. Tắt tay: bấm X trên màn hình (không tắt được khi đang ở số R)."
+   ],
+   "nums": [
+    [
+     "Tự tắt khi chạy số D từ",
+     "15 km/h"
+    ]
+   ],
+   "off": [],
+   "nodetect": "Có thể không thấy trẻ em, người, xe đạp, động vật nằm ngoài góc camera. Khoảng cách trên màn hình có thể khác thực tế. Ống kính bẩn làm mờ hình.",
+   "avoid": [],
+   "tip": "Lau ống kính thường xuyên và không dán đề can hay ốp cản che camera. Vẫn nhìn gương và quay lại nhìn khi lùi.",
+   "src": [
+    244,
+    245,
+    246
+   ],
+   "errk": [
+    "Camera 360 lúc nhận lúc không",
+    "Đang lùi hoặc bật cam 360"
+   ]
+  },
+  {
+   "id": "svm",
+   "name": "Giám sát toàn cảnh 360°",
+   "abbr": "SVM",
+   "ic": "🔄",
+   "sit": "park",
+   "mode": "on",
+   "equip": false,
+   "tag": "Ghép nhiều camera thành hình nhìn từ trên xuống quanh xe",
+   "what": "Camera ở hai gương, dưới nắp ca-pô và trên cửa hậu ghép lại thành hình nhìn quanh xe. Có chế độ nhìn từ trên xuống, 3D xoay được, nhìn trước, nhìn sau, nhìn giao lộ, nhìn bánh xe. Chạy cùng cảm biến đỗ xe.",
+   "why": "Thấy được vạch kẻ, vỉa hè, vật cản sát thân xe mà ngồi ghế lái không nhìn thấy.",
+   "how": [
+    "Mở: bấm ứng dụng Camera trong Thư viện ứng dụng (nút mờ đi nếu đang chạy quá nhanh), hoặc vào số R (luôn tự bật).",
+    "Hình 3D: vuốt quanh xe để xoay, chụm hai ngón để phóng to, nhấn đúp vào xe để xem xe trong suốt.",
+    "Nút Cài đặt: bật/tắt vạch hướng dẫn động, camera điểm mù, hình chướng ngại vật, hình cửa mở.",
+    "Tắt: bấm X hoặc Home, hoặc chạy số D từ 15 km/h. Đang lùi số R thì không tắt được; từ R chuyển sang D thì chuyển sang nhìn phía trước."
+   ],
+   "nums": [
+    [
+     "Tự tắt khi chạy số D từ",
+     "15 km/h"
+    ]
+   ],
+   "off": [],
+   "nodetect": "Các góc xe có thể bị khuất. Vật cao hơn camera không hiện. Lề đường, gờ giảm tốc trên màn hình có thể trông khác thực tế vì hình được thiết kế cho mặt phẳng. Sương mù dày làm hình kém.",
+   "avoid": [
+    "Không gập gương khi đang dùng 360°: camera hai bên sẽ kém"
+   ],
+   "tip": "Giữ các camera sạch. Màn hình chỉ để tham khảo, vẫn phải nhìn xung quanh.",
+   "src": [
+    247,
+    248,
+    249,
+    254,
+    255
+   ],
+   "errk": [
+    "Camera 360 lúc nhận lúc không",
+    "Đang lùi hoặc bật cam 360",
+    "camera hiện trên màn phụ khi bật xi nhan",
+    "Camera khi bật xi nhan chỉ hiện",
+    "Camera gương phải khi bật xi nhan"
+   ]
+  },
+  {
+   "id": "ahb",
+   "name": "Đèn chiếu xa tự động",
+   "abbr": "AHB",
+   "ic": "💡",
+   "sit": "road",
+   "mode": "on",
+   "equip": false,
+   "tag": "Tự bật pha khi đường tối, tự hạ cốt khi có xe",
+   "what": "Camera trước kính chắn gió nhìn đèn xe ngược chiều và xe phía trước. Đường tối thì tự bật đèn chiếu xa; gặp xe khác, vào phố có đèn đường, giao lộ có đèn tín hiệu hay hầm thì tự chuyển về chiếu gần.",
+   "why": "Khỏi phải bật tắt pha liên tục khi đi đường tối, không làm lóa mắt xe khác.",
+   "how": [
+    "Công tắc đèn phải để ở chế độ TỰ ĐỘNG.",
+    "Bật/tắt: Thư viện ứng dụng (hoặc vuốt từ cạnh trên màn hình) > Cài đặt > Cài đặt đèn > Ngoại thất.",
+    "Đẩy hoặc kéo cần đèn là bạn giành lại quyền điều khiển."
+   ],
+   "nums": [
+    [
+     "Bật từ",
+     "40 km/h"
+    ],
+    [
+     "Tắt khi dưới",
+     "25 km/h"
+    ]
+   ],
+   "off": [],
+   "nodetect": "Có thể không thấy mọi xe, xe máy, xe đạp. Khi mưa, sương mù, trong hầm, bãi đỗ thì nên tự bật đèn.",
+   "avoid": [],
+   "tip": "Không lau camera trước kính bằng nước rửa kính hay dung dịch ăn mòn, không phủ lớp phủ lên kính chắn gió: có thể làm hệ thống chạy sai.",
+   "src": [
+    256,
+    257
+   ],
+   "errk": []
+  },
+  {
+   "id": "dms",
+   "name": "Giám sát người lái",
+   "abbr": "DMS",
+   "ic": "😴",
+   "sit": "always",
+   "mode": "auto",
+   "equip": true,
+   "tag": "Camera nhìn mắt bạn, nhắc khi buồn ngủ hoặc mất tập trung",
+   "what": "Camera trong xe theo dõi mắt, đầu, khuôn mặt (chớp mắt, ngáp, quay đi chỗ khác). Báo khi bạn có dấu hiệu buồn ngủ, lái quá lâu, nhìn ra khỏi đường quá lâu, dùng điện thoại hoặc bỏ tay khỏi vô lăng. Hình ảnh chỉ xử lý trong xe, không tải lên mạng.",
+   "why": "Nhắc bạn dừng nghỉ trước khi quá mệt.",
+   "how": [
+    "Tự chạy khi xe bật và không tắt hẳn được.",
+    "Chỉnh: bấm ADAS trên màn hình (hoặc Thư viện ứng dụng > Trợ lái) > Trợ lái > Lái xe. Bật/tắt Giám sát buồn ngủ (DDM) và Giám sát sự tập trung (DAM), âm báo, độ nhạy Thấp/Trung bình/Cao."
+   ],
+   "nums": [],
+   "off": [],
+   "nodetect": "Kém chính xác khi đeo kính râm tối hoặc kính chặn hồng ngoại, gọng kính che mắt, đeo khẩu trang, hoặc camera bị che.",
+   "avoid": [],
+   "tip": "Thấy cảnh báo buồn ngủ thì dừng nghỉ thật, đừng chỉ tắt tiếng.",
+   "src": [
+    258,
+    259,
+    260,
+    261
+   ],
+   "errk": []
+  }
+ ],
+ "compare": [
+  {
+   "t": "ACC hay Trợ lái cao tốc?",
+   "cols": [
+    "",
+    "ACC",
+    "Trợ lái cao tốc (HWA)"
+   ],
+   "rows": [
+    [
+     "Tự ga, tự phanh theo xe trước",
+     "Có",
+     "Có (ACC nằm bên trong)"
+    ],
+    [
+     "Tự đánh lái giữ giữa làn",
+     "Không",
+     "Có"
+    ],
+    [
+     "Cách bật",
+     "Gạt cần số phải xuống 1 nấc",
+     "Gạt cần xuống hết hành trình"
+    ],
+    [
+     "Tốc độ",
+     "Đặt 20–150 km/h",
+     "0–150 km/h"
+    ],
+    [
+     "Cần vạch kẻ làn",
+     "Không",
+     "Cả hai vạch, làn rộng 2,5–5,5 m"
+    ],
+    [
+     "Kẹt xe dưới 60 km/h",
+     "Dừng & Đi",
+     "Tự chuyển Trợ lái ùn tắc (TJA)"
+    ]
+   ],
+   "src": [
+    177,
+    203,
+    196,
+    198,
+    197
+   ]
+  },
+  {
+   "t": "LDW, LKA, ELK khác nhau thế nào?",
+   "cols": [
+    "",
+    "Làm gì",
+    "Khi nào"
+   ],
+   "rows": [
+    [
+     "LDW – cảnh báo chệch làn",
+     "Chỉ báo: vạch vàng, kêu, rung vô lăng",
+     "Xe trôi về phía vạch làn"
+    ],
+    [
+     "LKA – hỗ trợ giữ làn",
+     "Đánh lái nhẹ một lần đưa xe về làn",
+     "Khi bật Hỗ trợ đánh lái"
+    ],
+    [
+     "ELK – giữ làn khẩn cấp",
+     "Kéo vô lăng tránh va chạm",
+     "Sắp ra mép đường, lấn làn ngược chiều, va xe đang vượt"
+    ],
+    [
+     "Tốc độ hoạt động",
+     "Khoảng 60–150 km/h",
+     "Tắt khi bật xi-nhan"
+    ]
+   ],
+   "src": [
+    207,
+    208,
+    209,
+    211,
+    214,
+    215
+   ]
+  },
+  {
+   "t": "FCW, F-AEB, AESA: ai làm gì khi nguy hiểm?",
+   "cols": [
+    "",
+    "Làm gì",
+    "Khi nào"
+   ],
+   "rows": [
+    [
+     "FCW – cảnh báo va chạm",
+     "Chỉ kêu và hiện cảnh báo",
+     "Sắp đâm vào xe hoặc người phía trước"
+    ],
+    [
+     "F-AEB – phanh khẩn cấp",
+     "Tự phanh mạnh",
+     "Bạn phản ứng chậm, xe chạy 10–60 km/h"
+    ],
+    [
+     "AESA – dừng khẩn cấp",
+     "Bật đèn khẩn cấp, phanh dừng trong làn, gọi eCall",
+     "Đang dùng Trợ lái cao tốc mà bỏ tay vô lăng quá 40 giây"
+    ]
+   ],
+   "src": [
+    218,
+    219,
+    216,
+    204,
+    205
+   ]
+  }
+ ],
+ "errk": [
+  "Báo lỗi ADAS",
+  "Xe báo lỗi ADAS lặp lại",
+  "gạt cần để bật/tắt ADAS",
+  "ADAS can thiệp quá gắt"
+ ]
+}

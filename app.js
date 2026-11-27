@@ -242,6 +242,7 @@ function homeView() {
     </section>
     <section class="urgent"><h2>Cần gấp</h2><div class="urow">${urgent.map(([id, ic, t]) => `<a href="#/topic/${id}"><span>${ic}</span>${t}</a>`).join("")}</div></section>
     ${startCard()}
+    ${adasBanner()}
     ${recentRows()}
     ${errorsBanner()}
     ${groupCards()}
@@ -283,6 +284,7 @@ function askView(q) {
   hits.forEach(h => { if (!seen.has(h.c.u) && top.length < 3) { seen.add(h.c.u); top.push(h); } });
   app.innerHTML = `<a class="back" href="#/">‹ Trang chủ</a>
     <form class="ask solo" id="askf"><input id="q" type="search" value="${esc(q)}" aria-label="Câu hỏi" enterkeyhint="search"><button type="submit">Hỏi</button></form>
+    ${adasHint(q)}
     ${none ? `<p class="empty">Không tìm thấy mục nào trong Hướng dẫn sử dụng khớp với câu hỏi này.<br>Thử diễn đạt khác, hoặc chọn một chức năng ở <a href="#/">trang chủ</a>.</p>` : `
     ${weak ? `<p class="notice">Chưa chắc chắn: đây là các mục <b>gần nhất</b> trong Hướng dẫn sử dụng, hãy đọc kỹ xem có đúng ý không.</p>` : ""}
     ${top.map((h, i) => `<article class="card ans${i === 0 && !weak ? " best" : ""}${weak ? " low" : ""}">
@@ -305,6 +307,7 @@ function route() {
   const [, kind, a, b] = location.hash.split("/");
   if (kind === "topic") topicView(a);
   else if (kind === "errors") errorsView();
+  else if (kind === "adas") a ? adasCardView(a) : adasView();
   else if (kind === "search") searchView();
   else if (kind === "start") startView();
   else if (kind === "group") groupView(+a);
@@ -322,6 +325,7 @@ async function init() {
     FIGS = await (await fetch("data/figs.json")).json().catch(() => ({}));
     FHASH = await (await fetch("data/fighash.json")).json().catch(() => ({}));
     ERRS = await (await fetch("data/errors.json")).json().catch(() => []);
+    ADAS = await (await fetch("data/adas.json")).json().catch(() => ADAS);
   } catch (e) {
     app.innerHTML = `<p class="empty">Không tải được dữ liệu hướng dẫn. Kiểm tra kết nối rồi tải lại trang.</p>`;
     return;
@@ -336,7 +340,7 @@ async function init() {
   offlineHint();
 }
 init();
-const APP_VERSION = "v13 · 27/11/2026";
+const APP_VERSION = "v14 · 27/11/2026";
 $(".foot").insertAdjacentHTML("beforeend", `<span class="ver">Phiên bản app: ${APP_VERSION}</span>`);
 if ("serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;
