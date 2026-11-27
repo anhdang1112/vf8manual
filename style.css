@@ -416,11 +416,17 @@ details.orig>summary{min-height:44px;display:flex;align-items:center}
 .progt{display:flex;justify-content:space-between;align-items:center}
 .ckreset{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
 .ckl{list-style:none;margin:0;padding:0}
-.ckl li{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
-.ckl li.done{background:var(--s-ok-bg);border-color:var(--s-ok)}
+.ckl>li{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+.ckl>li.done{background:var(--s-ok-bg);border-color:var(--s-ok)}
 .ckb{flex:1;display:flex;gap:12px;align-items:flex-start;text-align:left;background:none;border:0;color:var(--ink);padding:12px;cursor:pointer;font:inherit;min-height:48px}
 .ckx{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;margin-top:1px}
-.ckl li.done .ckx{background:var(--s-ok);border-color:var(--s-ok)}
+.ckl>li.done .ckx{background:var(--s-ok);border-color:var(--s-ok)}
 .ckt{display:flex;flex-direction:column;gap:3px;line-height:1.4}.ckt small{color:var(--muted);font-size:13.5px}
-.ckl li.done .ckt b{text-decoration:line-through;text-decoration-color:var(--s-ok)}
+.ckl>li.done .ckt b{text-decoration:line-through;text-decoration-color:var(--s-ok)}
 .ckgo{display:flex;align-items:center;justify-content:center;width:44px;border-left:1px solid var(--line);text-decoration:none;font-size:22px;color:var(--brand)}
+
+.ckr{display:flex;align-items:stretch}
+.ckerr{border-top:1px dashed var(--line)}
+.ckerr>summary{cursor:pointer;padding:10px 12px 10px 50px;font-size:13.5px;font-weight:600;color:var(--s-tmp);min-height:40px;list-style-position:inside}
+.ckel{padding:0 10px 10px}.ckel .ecard{margin:8px 0}
+.ckall{display:block;text-align:right;font-size:13.5px;margin-top:4px}

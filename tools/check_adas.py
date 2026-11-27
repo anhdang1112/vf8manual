@@ -45,4 +45,19 @@ for s in ck["sections"]:
             if n.replace(".", ",") not in have: bad2.append(f'checklist {s["id"]}.{it["id"]}: số "{n}" không có trong nguồn')
 print(f'checklist: {sum(len(s["items"]) for s in ck["sections"])} mục, {len(bad2)} lỗi')
 for b in bad2: print("  -", b)
-sys.exit(1 if bad or bad2 else 0)
+
+# errk: cụm từ gắn lỗi cộng đồng phải khớp ĐÚNG 1 lỗi trong data/errors.json
+# (sheet đổi chữ / gộp lỗi sau mỗi lần build_errors.py thì sửa cụm từ cho khớp lại)
+errs = json.load(open(ROOT / "data/errors.json", encoding="utf8"))
+bad3 = []
+def errk_check(where, keys):
+    for k in keys or []:
+        hit = [e["id"] for e in errs if k in e["desc"]]
+        if len(hit) != 1: bad3.append(f'{where}: "{k}" khớp {len(hit)} lỗi {hit[:5]}')
+errk_check("adas tổng quan", data.get("errk"))
+for c in data["cards"]: errk_check("adas " + c["id"], c.get("errk"))
+for s in ck["sections"]:
+    for it in s["items"]: errk_check(f'checklist {s["id"]}.{it["id"]}', it.get("errk"))
+print(f'errk (lỗi cộng đồng): {len(bad3)} lỗi')
+for b in bad3: print("  -", b)
+sys.exit(1 if bad or bad2 or bad3 else 0)

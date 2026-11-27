@@ -343,7 +343,7 @@ async function init() {
   offlineHint();
 }
 init();
-const APP_VERSION = "v14 · 27/11/2026";
+const APP_VERSION = "v15 · 27/11/2026";
 $(".foot").insertAdjacentHTML("beforeend", `<span class="ver">Phiên bản app: ${APP_VERSION}</span>`);
 if ("serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;

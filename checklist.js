@@ -1,6 +1,6 @@
 "use strict";
 /* Checklist nhận xe & trước mỗi chuyến (data/checklist.json). Route #/checklist.
-   Phần "Tại đại lý" là kinh nghiệm cộng đồng (đã viết lại, bỏ tên người); hai phần sau theo HDSD, mỗi mục có 'src' = id chunk.
+   Phần cộng đồng (src "cd") soạn từ lỗi chủ xe đã gặp, mỗi mục gắn lỗi qua errk; phần HDSD, mỗi mục có 'src' = id chunk.
    Đánh dấu lưu trên máy (Store "ck": {"<phần>.<mục>": true}). */
 let CKL = {sections: []};
 const ckDone = () => Store.get("ck", {});
@@ -8,8 +8,8 @@ const ckCount = s => { const d = ckDone(); return s.items.filter(it => d[s.id + 
 
 function checklistBanner() {
   if (!CKL.sections.length) return "";
-  const s = CKL.sections[0], n = ckCount(s);
-  return `<a class="cbanner" href="#/checklist"><span class="abi">📋</span><span class="abt"><b>Checklist khi nhận xe</b><small>${n ? `Đã kiểm ${n}/${s.items.length} mục tại đại lý · ` : ""}Kiểm tra tại đại lý, cài đặt lần đầu, trước mỗi chuyến</small></span><span class="gch">›</span></a>`;
+  const dl = CKL.sections.filter(s => s.dl), n = dl.reduce((a, s) => a + ckCount(s), 0), tot = dl.reduce((a, s) => a + s.items.length, 0);
+  return `<a class="cbanner" href="#/checklist"><span class="abi">📋</span><span class="abt"><b>Checklist khi nhận xe</b><small>${n ? `Đã kiểm ${n}/${tot} mục tại đại lý · ` : ""}Soạn từ lỗi chủ xe đã gặp: kiểm tại đại lý, cài đặt lần đầu, tuần đầu</small></span><span class="gch">›</span></a>`;
 }
 
 function checklistView() {
@@ -24,9 +24,9 @@ function checklistView() {
       <p class="progt"><span>Đã kiểm <b>${ckCount(s)}/${s.items.length}</b></span><button class="ckreset" data-reset="${s.id}">${s.repeat ? "Làm lại" : "Bỏ đánh dấu"}</button></p>
       <ul class="ckl">${s.items.map(it => {
         const k = s.id + "." + it.id, on = !!d[k];
-        return `<li class="${on ? "done" : ""}"><button class="ckb" data-ck="${k}" aria-pressed="${on}"><span class="ckx" aria-hidden="true">${on ? "✓" : ""}</span><span class="ckt"><b>${esc(it.t)}</b><small>${esc(it.d)}</small></span></button>${it.link ? `<a class="ckgo" href="${it.link === "chunk" && CHUNKS[it.src[0]] ? `#/section/${CHUNKS[it.src[0]].lv2}/${it.src[0]}` : it.link}" aria-label="Xem hướng dẫn: ${esc(it.t)}">›</a>` : ""}</li>`;
+        return `<li class="${on ? "done" : ""}"><div class="ckr"><button class="ckb" data-ck="${k}" aria-pressed="${on}"><span class="ckx" aria-hidden="true">${on ? "✓" : ""}</span><span class="ckt"><b>${esc(it.t)}</b><small>${esc(it.d)}</small></span></button>${it.link ? `<a class="ckgo" href="${it.link === "chunk" && CHUNKS[it.src[0]] ? `#/section/${CHUNKS[it.src[0]].lv2}/${it.src[0]}` : it.link}" aria-label="Xem hướng dẫn: ${esc(it.t)}">›</a>` : ""}</div>${ckErrs(it)}</li>`;
       }).join("")}</ul></section>`).join("")}
-    <p class="note">Mục có dấu › dẫn tới hướng dẫn chi tiết. Phần kiểm tra tại đại lý tổng hợp từ nhóm chủ xe VF 8 All New, chỉ để tham khảo.</p>`;
+    <p class="note">Mục có dấu › dẫn tới hướng dẫn chi tiết. Dòng 👥 dưới mỗi mục mở ra các lỗi chủ xe VF 8 All New đã gặp (từ mục Lỗi thường gặp), chỉ để tham khảo, không phải chính hãng VinFast.</p>`;
   app.querySelectorAll("[data-ck]").forEach(b => b.onclick = () => {
     const x = ckDone(), k = b.dataset.ck; x[k] = !x[k]; if (!x[k]) delete x[k]; Store.set("ck", x);
     const li = b.closest("li"); li.classList.toggle("done", !!x[k]); b.setAttribute("aria-pressed", !!x[k]); b.querySelector(".ckx").textContent = x[k] ? "✓" : "";
@@ -34,10 +34,23 @@ function checklistView() {
   });
   app.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => {
     const x = ckDone(), id = b.dataset.reset; Object.keys(x).forEach(k => { if (k.startsWith(id + ".")) delete x[k]; }); Store.set("ck", x);
-    const sec = $("#ck-" + id); sec.querySelectorAll("li").forEach(li => { li.classList.remove("done"); li.querySelector(".ckx").textContent = ""; li.querySelector(".ckb").setAttribute("aria-pressed", "false"); });
+    const sec = $("#ck-" + id); sec.querySelectorAll(".ckl>li").forEach(li => { li.classList.remove("done"); li.querySelector(".ckx").textContent = ""; li.querySelector(".ckb").setAttribute("aria-pressed", "false"); });
     ckProgress(id);
   });
+  app.querySelectorAll(".ckerr").forEach(d => d.addEventListener("toggle", () => {
+    const box = d.querySelector(".ckel");
+    if (d.open && !box.innerHTML) box.innerHTML = ckErrList({errk: JSON.parse(box.dataset.errk)}).map(e => errCard(e)).join("") + `<a class="ckall" href="#/errors">Xem tất cả lỗi thường gặp ›</a>`;
+  }));
   window.scrollTo(0, 0);
+}
+
+// Lỗi cộng đồng liên quan tới mục (errk = cụm từ trong mô tả lỗi, giống thẻ ADAS); thẻ lỗi chỉ dựng khi mở
+const ckErrList = it => (it.errk || []).map(k => ERRS.find(e => e.desc.includes(k))).filter((e, i, a) => e && a.indexOf(e) === i);
+function ckErrs(it) {
+  const l = ckErrList(it);
+  if (!l.length) return "";
+  const n = l.reduce((a, e) => a + (e.n || 0), 0);
+  return `<details class="ckerr"><summary>👥 Chủ xe đã gặp: ${l.length} lỗi${n ? ` · ${n} lượt báo` : ""}</summary><div class="ckel" data-errk="${esc(JSON.stringify(it.errk))}"></div></details>`;
 }
 
 function ckProgress(id) {

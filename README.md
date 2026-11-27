@@ -28,7 +28,8 @@ Dữ liệu lấy từ HDSD chính hãng (API công khai `omapi.vinfastauto.com`
 
 ## Checklist khi nhận xe
 - `checklist.js` + `data/checklist.json`, route `#/checklist` (lối vào: trang chủ, trang Mới lái, Menu). Đánh dấu lưu trên máy (`vf8.ck`).
-- 3 phần: "Tại đại lý" = kinh nghiệm cộng đồng từ tab 'Hỏi đáp & lưu ý' (viết lại, bỏ tên người và link mua hàng, gắn nhãn không chính hãng); "Cài đặt lần đầu" và "Trước mỗi chuyến" = theo HDSD, mỗi mục có `src` (id chunk), được `tools/check_adas.py` soát cùng thẻ ADAS. `"link": "chunk"` = tự trỏ tới đoạn HDSD của `src[0]` (không ghi cứng mã mục).
+- 5 phần: "Tại đại lý: ngoại thất…", "Tại đại lý: thử chức năng" và "Tuần đầu sử dụng" = soạn từ lỗi cộng đồng (data/errors.json) và tab 'Hỏi đáp & lưu ý' (viết lại, bỏ tên người, gắn nhãn không chính hãng); "Cài đặt lần đầu" và "Trước mỗi chuyến" = theo HDSD, mỗi mục có `src` (id chunk). `"link": "chunk"` = tự trỏ tới đoạn HDSD của `src[0]` (không ghi cứng mã mục).
+- Mục có `errk` (cụm từ trong mô tả lỗi) hiện dòng "👥 Chủ xe đã gặp" mở ra thẻ lỗi. `tools/check_adas.py` soát số liệu theo `src` và soát mỗi `errk` (của checklist lẫn thẻ ADAS) khớp đúng 1 lỗi: chạy lại sau mỗi lần `build_errors.py`, sửa cụm từ nếu sheet đổi chữ.
 
 ## Cấu trúc giao diện
 - `app.js`: dữ liệu, tìm kiếm (BM25), các màn hình chính. `menu.js`: thẻ nhóm, trang nhóm, menu. `nav.js`: thanh điều hướng đáy, trang Hỏi (gợi ý + giọng nói), Mới lái xe, Gần đây/Yêu thích, theme, lightbox. `errors.js`: Lỗi thường gặp. `adas.js`: Hiểu ADAS. `checklist.js`: Checklist khi nhận xe.
