@@ -44,7 +44,10 @@ function errCard(e, open) {
   </details>`;
 }
 
-const ERR_DISCLAIMER = `<div class="edisc"><span>⚠️</span><p><b>Thông tin do cộng đồng chủ xe chia sẻ</b> (nhóm VF8 All New, tổng hợp 10–14/10/2026), chỉ để tham khảo, <b>không phải hướng dẫn chính hãng VinFast</b>. Lỗi liên quan an toàn (phanh, lái, pin, túi khí) nên mang ra xưởng kiểm tra.</p></div>`;
+// ngày báo mới nhất trong dữ liệu (dd/mm/yyyy) -> tự cập nhật mỗi lần chạy tools/build_errors.py
+const errLastDate = () => ERRS.map(e => e.date).filter(d => /^\d\d\/\d\d\/\d{4}$/.test(d))
+  .sort((a, b) => a.split("/").reverse().join("").localeCompare(b.split("/").reverse().join(""))).pop() || "";
+const errDisclaimer = () => `<div class="edisc"><span>⚠️</span><p><b>Thông tin do cộng đồng chủ xe chia sẻ</b> (nhóm VF8 All New, từ 10/10/2026${errLastDate() ? " đến " + errLastDate() : ""}), chỉ để tham khảo, <b>không phải hướng dẫn chính hãng VinFast</b>. Lỗi liên quan an toàn (phanh, lái, pin, túi khí) nên mang ra xưởng kiểm tra.</p></div>`;
 
 function errFiltered() {
   const toks = words(EF.q).filter(w => !STOP.has(w));
@@ -89,7 +92,7 @@ function errorsBanner() {
 function errorsView() {
   app.innerHTML = `<a class="back" href="#/">‹ Trang chủ</a>
     <header class="ehero"><span>🛠️</span><div><h1>Lỗi thường gặp</h1><p>Chủ xe VF 8 All New đã gặp gì và xử lý ra sao</p></div></header>
-    ${ERR_DISCLAIMER}
+    ${errDisclaimer()}
     <div class="esearch"><input id="eq" type="search" placeholder="Tìm theo triệu chứng: màn hình, cửa hậu, sạc…" value="${esc(EF.q)}" aria-label="Tìm lỗi" autocomplete="off"></div>
     <div class="frow" id="est"></div>
     <div class="frow" id="egr"></div>
