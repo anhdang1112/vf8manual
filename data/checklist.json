@@ -1,0 +1,40 @@
+{
+ "sections": [
+  {"id": "nhan", "ic": "🔍", "t": "Tại đại lý, trước khi ký nhận xe", "src": "cd",
+   "d": "Kinh nghiệm chủ xe VF 8 All New chia sẻ trong nhóm. Có lỗi thì yêu cầu xử lý hoặc đổi trước khi ký nhận.",
+   "items": [
+    {"id": "vo", "t": "Đi một vòng xem thân vỏ", "d": "Trầy xước, vết dặm vá hoặc trét matit, các góc cạnh. Xe bị hẹn lùi ngày giao thì càng xem kỹ: có trường hợp va quệt khi vận chuyển."},
+    {"id": "den", "t": "Kiểm tra cụm đèn", "d": "Cụm xi-nhan, ốp đèn có lỏng, bung hay dính vết keo không; đèn hậu có hở, hấp hơi không. Bật thử các đèn."},
+    {"id": "tay-nam", "t": "Bấm thử nút trên tay nắm các cửa", "d": "Nút có lỏng không, mở khóa có ăn không."},
+    {"id": "noi-that", "t": "Kiểm tra nội thất", "d": "Cửa gió điều hòa hàng sau, đủ loa đều kêu, xịt thử nước rửa kính."},
+    {"id": "khoang", "t": "Mở nắp ca-pô và cốp", "d": "Xem khoang trước, chỗ hở ở đuôi xe, dấu vết chuột hoặc kiến (xe để lâu ở bãi)."},
+    {"id": "so-khung", "t": "Đối chiếu số khung, số máy với giấy tờ", "d": "Số VIN xem dưới kính lái bên tài hoặc ở khung cửa lái. Chủ xe trong nhóm cho biết số khung bắt đầu bằng 80 là xe demo, có thể thiếu một số trang bị."},
+    {"id": "do-ban-giao", "t": "Kiểm đồ bàn giao", "d": "2 chìa khóa, giấy hẹn đăng ký xe lần đầu, móc kéo cứu hộ. Bộ vá lốp có xe có, có xe không: hỏi rõ khi nhận."},
+    {"id": "hdsd", "t": "Hướng dẫn sử dụng bản in", "d": "Theo HDSD, bản in được để trong hộc đồ phía ghế phụ khi giao xe.", "src": [3]},
+    {"id": "lop", "t": "Kiểm tra áp suất lốp theo nhãn", "d": "Nhãn áp suất khuyến nghị dán ở trụ giữa phía lái (theo HDSD). Có chủ xe nhận xe bị bơm ngược áp suất trước và sau.", "src": [776]},
+    {"id": "giay-to", "t": "Giấy tờ", "d": "Giấy tờ xe, bảo hiểm bắt buộc. Bảo hiểm thân vỏ hiện là bản điện tử, đăng kiểm làm online."}
+   ]},
+  {"id": "cai-dat", "ic": "⚙️", "t": "Cài đặt ngay lần đầu lên xe", "src": "hdsd",
+   "d": "Theo Hướng dẫn sử dụng. Làm khi xe đang đỗ (số P).",
+   "items": [
+    {"id": "ho-so", "t": "Tạo hồ sơ người lái", "d": "Chỉ tạo hoặc đổi hồ sơ được khi xe ở số P. Xe có tối đa 11 hồ sơ. Cài đặt ghế, gương, ADAS được lưu theo hồ sơ.", "src": [409], "link": "chunk"},
+    {"id": "f-aeb", "t": "Bật Phanh khẩn cấp tự động F-AEB", "d": "Hồ sơ người dùng mới để F-AEB ở trạng thái TẮT.", "src": [216], "link": "#/adas/aeb"},
+    {"id": "adas", "t": "Xem lại các cài đặt ADAS", "d": "Cảnh báo điểm mù, Hỗ trợ làn đường, Cảnh báo mở cửa, Cảnh báo va chạm: bấm ADAS trên màn hình để xem đang bật hay tắt.", "src": [222, 212, 233, 220], "link": "#/adas"},
+    {"id": "tu-the", "t": "Chỉnh ghế lái, vô lăng và gương", "d": "Chỉnh ghế đúng tư thế, vô lăng khóa chắc, gương trong và ngoài nhìn rõ phía sau trước khi lái.", "src": [117, 280, 289, 291], "link": "#/topic/ghe"},
+    {"id": "cong-tac", "t": "Làm quen các công tắc trên vô lăng", "d": "HDSD khuyên làm quen trước khi lái để không bị phân tâm khi đang chạy.", "src": [281], "link": "#/topic/vo-lang"},
+    {"id": "dien-thoai", "t": "Ghép điện thoại khi xe đang đỗ", "d": "Hoàn tất ghép nối và làm quen chức năng điện thoại trước khi lái.", "src": [512], "link": "#/topic/dien-thoai"},
+    {"id": "app", "t": "Cài ứng dụng VinFast và liên kết xe", "d": "Đăng ký tài khoản bằng đúng email đã dùng tạo VinFast ID với đại lý để app tự liên kết với xe. Không tự liên kết thì liên hệ đại lý.", "src": [545, 549], "link": "#/topic/app"},
+    {"id": "tong-dai", "t": "Lưu số tổng đài VinFast", "d": "Chăm sóc khách hàng 1900 23 23 89, làm việc 24 giờ mỗi ngày.", "src": [886], "link": "#/topic/lien-he"}
+   ]},
+  {"id": "moi-chuyen", "ic": "🚗", "t": "Trước mỗi chuyến đi", "src": "hdsd", "repeat": true,
+   "d": "Theo Hướng dẫn sử dụng. Bấm \"Làm lại\" để bỏ đánh dấu cho chuyến sau.",
+   "items": [
+    {"id": "dong", "t": "Cửa, nắp ca-pô, cốp đã đóng chắc", "d": "Đảm bảo các cửa đã đóng và khóa, nắp ca-pô đóng hoàn toàn trước khi lái.", "src": [48, 58]},
+    {"id": "lop", "t": "Lốp không hỏng, đủ áp suất", "d": "Không lái khi lốp hỏng, mòn quá mức hoặc sai áp suất. Kiểm tra áp suất khi lốp nguội, mỗi 14 ngày và trước chuyến đi dài.", "src": [773, 777], "link": "#/topic/ap-suat-lop"},
+    {"id": "cam-bien", "t": "Camera, cảm biến, radar sạch", "d": "Lau sạch trước khi lái, không dán nhãn hay phim phía trước radar và camera.", "src": [220, 230]},
+    {"id": "day", "t": "Mọi người thắt dây an toàn", "d": "Có trẻ em ngồi sau thì bật khóa trẻ em cửa sau.", "src": [127, 47], "link": "#/topic/day-dai"},
+    {"id": "tham", "t": "Thảm sàn phía lái nằm đúng chỗ", "d": "Thảm cố định đúng cách, không chồng thảm lên nhau ở phía lái.", "src": [800]},
+    {"id": "tu-the", "t": "Ghế và gương đúng tư thế", "d": "Đổi người lái thì chọn đúng hồ sơ hoặc chỉnh lại ghế, gương.", "src": [117, 289]}
+   ]}
+ ]
+}

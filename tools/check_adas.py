@@ -31,4 +31,18 @@ for card in data["cards"] + [dict(c, id="so sánh: " + c["t"]) for c in data.get
                 bad.append(f'{card["id"]}: số "{n}" không có trong nguồn ({txt[:60]}…)')
 print(f'{len(data["cards"])} thẻ, {len(bad)} lỗi')
 for b in bad: print("  -", b)
-sys.exit(1 if bad else 0)
+
+# Checklist nhận xe: mục theo HDSD có 'src' -> soát giống thẻ ADAS
+ck = json.load(open(ROOT / "data/checklist.json", encoding="utf8"))
+bad2 = []
+for s in ck["sections"]:
+    for it in s["items"]:
+        if "src" not in it: continue
+        miss = [x for x in it["src"] if x not in chunks]
+        if miss: bad2.append(f'checklist {s["id"]}.{it["id"]}: không có chunk {miss}'); continue
+        have = set(NUM.findall(" ".join(chunks[x]["text"] for x in it["src"]).replace(".", ",")))
+        for n in NUM.findall(it["t"] + " " + it["d"]):
+            if n.replace(".", ",") not in have: bad2.append(f'checklist {s["id"]}.{it["id"]}: số "{n}" không có trong nguồn')
+print(f'checklist: {sum(len(s["items"]) for s in ck["sections"])} mục, {len(bad2)} lỗi')
+for b in bad2: print("  -", b)
+sys.exit(1 if bad or bad2 else 0)

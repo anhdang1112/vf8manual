@@ -242,6 +242,7 @@ function homeView() {
     </section>
     <section class="urgent"><h2>Cần gấp</h2><div class="urow">${urgent.map(([id, ic, t]) => `<a href="#/topic/${id}"><span>${ic}</span>${t}</a>`).join("")}</div></section>
     ${startCard()}
+    ${checklistBanner()}
     ${adasBanner()}
     ${recentRows()}
     ${errorsBanner()}
@@ -307,6 +308,7 @@ function route() {
   const [, kind, a, b] = location.hash.split("/");
   if (kind === "topic") topicView(a);
   else if (kind === "errors") errorsView();
+  else if (kind === "checklist") checklistView();
   else if (kind === "adas") a ? adasCardView(a) : adasView();
   else if (kind === "search") searchView();
   else if (kind === "start") startView();
@@ -326,6 +328,7 @@ async function init() {
     FHASH = await (await fetch("data/fighash.json")).json().catch(() => ({}));
     ERRS = await (await fetch("data/errors.json")).json().catch(() => []);
     ADAS = await (await fetch("data/adas.json")).json().catch(() => ADAS);
+    CKL = await (await fetch("data/checklist.json")).json().catch(() => CKL);
   } catch (e) {
     app.innerHTML = `<p class="empty">Không tải được dữ liệu hướng dẫn. Kiểm tra kết nối rồi tải lại trang.</p>`;
     return;

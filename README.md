@@ -26,8 +26,12 @@ Dữ liệu lấy từ HDSD chính hãng (API công khai `omapi.vinfastauto.com`
 - Lỗi cộng đồng gắn tay qua `errk` (cụm từ có trong mô tả lỗi, vì id lỗi đánh lại mỗi lần build_errors). Sheet sửa câu chữ thì cụm từ có thể không còn khớp: thẻ chỉ ẩn phần lỗi, không vỡ.
 - Ô hỏi đáp: câu hỏi có tên/viết tắt hệ thống (acc, giữ làn, rcta...) thì hiện thêm lối tắt "Hiểu nhanh".
 
+## Checklist khi nhận xe
+- `checklist.js` + `data/checklist.json`, route `#/checklist` (lối vào: trang chủ, trang Mới lái, Menu). Đánh dấu lưu trên máy (`vf8.ck`).
+- 3 phần: "Tại đại lý" = kinh nghiệm cộng đồng từ tab 'Hỏi đáp & lưu ý' (viết lại, bỏ tên người và link mua hàng, gắn nhãn không chính hãng); "Cài đặt lần đầu" và "Trước mỗi chuyến" = theo HDSD, mỗi mục có `src` (id chunk), được `tools/check_adas.py` soát cùng thẻ ADAS. `"link": "chunk"` = tự trỏ tới đoạn HDSD của `src[0]` (không ghi cứng mã mục).
+
 ## Cấu trúc giao diện
-- `app.js`: dữ liệu, tìm kiếm (BM25), các màn hình chính. `menu.js`: thẻ nhóm, trang nhóm, menu. `nav.js`: thanh điều hướng đáy, trang Hỏi (gợi ý + giọng nói), Mới lái xe, Gần đây/Yêu thích, theme, lightbox. `errors.js`: Lỗi thường gặp. `adas.js`: Hiểu ADAS.
+- `app.js`: dữ liệu, tìm kiếm (BM25), các màn hình chính. `menu.js`: thẻ nhóm, trang nhóm, menu. `nav.js`: thanh điều hướng đáy, trang Hỏi (gợi ý + giọng nói), Mới lái xe, Gần đây/Yêu thích, theme, lightbox. `errors.js`: Lỗi thường gặp. `adas.js`: Hiểu ADAS. `checklist.js`: Checklist khi nhận xe.
 - Dữ liệu người dùng (yêu thích, đã xem, lịch sử hỏi, theme) chỉ lưu trên máy (localStorage), không gửi đi đâu.
 - Logo/icon: ảnh `tools/assets/car-photo.png` -> `python tools/make_logo.py` (cắt vuông + xóa watermark góc dưới; `--vector` để dùng logo vector). Ảnh nền hero: `tools/assets/interior.png`.
 - Dấu vân tay ảnh để chọn ảnh đại diện khác nhau: `data/fighash.json` (dHash 64 bit từ `img/t/*.webp`).

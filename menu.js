@@ -43,6 +43,7 @@ function openMenu() {
     <div class="mtop"><b>Menu</b><button class="mclose" aria-label="Đóng menu">✕</button></div>
     <a class="mitem" href="#/">🏠 Trang chủ</a>
     <a class="mitem" href="#/start">🚀 Mới lái xe? Bắt đầu từ đây</a>
+    <a class="mitem" href="#/checklist">📋 Checklist khi nhận xe</a>
     <a class="mitem" href="#/adas">🧠 Hiểu ADAS cho người mới</a>
     <a class="mitem hot" href="#/errors">🛠️ Lỗi thường gặp <small>${ERRS.length || ""}</small></a>
     ${TOPIC_GROUPS.map((g, gi) => `<details class="mgrp g${gi}"><summary>${GROUP_META[gi].ic} ${esc(g.name)} <small>${g.topics.length}</small></summary>

@@ -139,6 +139,7 @@ function startView() {
       return `<li class="${d[s.id] ? "done" : ""}"><button class="chk" data-done="${s.id}" aria-pressed="${!!d[s.id]}" aria-label="Đánh dấu đã xem: ${esc(t.t)}">${d[s.id] ? "✓" : i + 1}</button>
         <a href="#/topic/${s.id}"><b>${t.ic} ${esc(t.t)}</b><small>${esc(s.why)}</small></a><span class="gch">›</span></li>`;
     }).join("")}</ol>
+    ${typeof checklistBanner === "function" ? checklistBanner() : ""}
     <p class="note">Bấm vào số để đánh dấu đã xem. Tiến độ lưu trên điện thoại của bạn.</p>`;
   app.querySelectorAll("[data-done]").forEach(b => b.onclick = () => { const x = startDone(); x[b.dataset.done] = !x[b.dataset.done]; Store.set("start", x); startView(); });
   window.scrollTo(0, 0);

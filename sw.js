@@ -1,6 +1,6 @@
 // Cache app shell + dữ liệu hướng dẫn để dùng offline; ảnh HDSD cache dần khi đã xem.
 const V = "vf8-v14";
-const SHELL = ["./", "index.html", "style.css", "app.js", "topics.js", "errors.js", "data/manual.json", "data/summaries.json", "data/figs.json", "data/errors.json", "data/adas.json", "adas.js", "manifest.webmanifest", "icons/logo.png", "img/interior.jpg", "menu.js", "nav.js", "data/fighash.json", "icons/icon-192.png", "icons/icon-512.png"];
+const SHELL = ["./", "index.html", "style.css", "app.js", "topics.js", "errors.js", "data/manual.json", "data/summaries.json", "data/figs.json", "data/errors.json", "data/adas.json", "adas.js", "data/checklist.json", "checklist.js", "manifest.webmanifest", "icons/logo.png", "img/interior.jpg", "menu.js", "nav.js", "data/fighash.json", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
