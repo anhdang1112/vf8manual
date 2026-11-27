@@ -25,6 +25,8 @@ def strip(h):
 def clean_html(h):
     # bỏ icon cảnh báo trống alt, giữ nội dung; link nội bộ -> link tới trang chính thức
     h = re.sub(r'href="detail\?', 'href="https://om.vinfastauto.com/vi_vn/detail?', h)
+    # bản 1.0.2 gắn class="lightbox" cho link tham chiếu chéo -> trùng lớp phủ xem ảnh của app (che tối cả trang)
+    h = re.sub(r'<a ([^>]*?)\s*class="lightbox"', r'<a \1', h)
     h = re.sub(r'<a ', '<a target="_blank" rel="noopener" ', h)
     h = re.sub(r'alt="\[Alt text was not generated\.\]"', 'alt=""', h)
     h = re.sub(r"<img ", '<img loading="lazy" ', h)
