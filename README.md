@@ -1,12 +1,12 @@
 # VF 8 All New – Hướng dẫn nhanh (PWA)
 
 Tra cứu nhanh **Hướng dẫn sử dụng VinFast VF 8 All New (2026)**: danh sách chức năng thiết yếu + ô gõ câu hỏi.
-Dữ liệu lấy từ HDSD chính hãng (API công khai `omapi.vinfastauto.com`). Câu trả lời là **bản tóm tắt ngắn** (Claude soạn sẵn một lần cho 388 mục, chỉ dùng thông tin trong mục đó), luôn có nút xem nguyên văn.
+Dữ liệu lấy từ HDSD chính hãng (API công khai `omapi.vinfastauto.com`). Câu trả lời là **bản tóm tắt ngắn** (Claude soạn sẵn một lần cho 390 mục, chỉ dùng thông tin trong mục đó), luôn có nút xem nguyên văn.
 
 - Hỏi đáp = tìm mục khớp nhất trong HDSD (BM25, bỏ dấu tiếng Việt) rồi hiện tóm tắt sẵn + nguyên văn + link bản gốc. Không gọi AI lúc chạy nên không cần API key và không bịa theo câu hỏi.
 - Chạy thử: `python -m http.server 8765` rồi mở http://localhost:8765 (PWA cần HTTPS hoặc localhost).
 - Cập nhật khi VinFast sửa HDSD: `python tools/build_data.py` -> `python tools/make_units.py` -> nhờ Claude tóm tắt lại các batch trong `tools/work/` (ghi `sum_N.json`) -> `python tools/merge_summaries.py` -> `python tools/build_images.py` (tải và nén sơ đồ minh họa vào `img/`) -> `python tools/build_fighash.py` -> `python tools/check_topics.py` -> `python tools/check_adas.py` (bắt buộc: VinFast đổi mã mục mỗi bản HDSD, `topics.js` phải sửa theo; nhớ tăng `APP_VERSION` trong app.js, `?v=` trong index.html và `V` trong sw.js)
-  - Uid đơn vị (`u000`...) đánh lại theo thứ tự mỗi lần chạy `make_units.py`, nên sao lưu `tools/work/` cũ trước. Chỉ tóm tắt lại đơn vị có nội dung đổi: đơn vị có text giống hệt bản cũ thì dùng lại tóm tắt cũ (khớp theo text, không theo uid). Lần cập nhật 27/11/2026 (bản `VF8_New 1.3_PY26_VN_VI_1.0.2`): 359/389 dùng lại, 30 sửa.
+  - Uid đơn vị (`u000`...) đánh lại theo thứ tự mỗi lần chạy `make_units.py`, nên sao lưu `tools/work/` cũ trước. Chỉ tóm tắt lại đơn vị có nội dung đổi: đơn vị có text giống hệt bản cũ thì dùng lại tóm tắt cũ (khớp theo text, không theo uid). Lần cập nhật 27/11/2026 (bản `VF8_New 1.3_PY26_VN_VI_1.0.2`): 359/389 dùng lại, 30 sửa. Lần 17/12/2026 (thêm mục 'Khóa tự động khi rời xe'): 388/390 dùng lại, 2 viết mới; id đoạn từ 20 trở đi tăng 1.
   - Ảnh không còn dùng sau khi VinFast thay sơ đồ: xóa khỏi `img/` và `img/t/` (đối chiếu `data/figs.json`).
 - Sửa danh mục chức năng: `topics.js` (chỉ trỏ tới mục có sẵn trong HDSD).
 - Ảnh trong HDSD tải trực tiếp từ server VinFast (cần mạng lần đầu, sau đó được cache).

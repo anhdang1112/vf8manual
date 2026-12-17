@@ -47,6 +47,7 @@ def clean(t):
     t = strip_name_lists(t)
     t = re.sub(r"\s*\((?:một|vài) chủ xe\)", "", t)
     t = re.sub(r"^một chủ xe(?: \([^)]*\))?:\s*", "", t)
+    t = re.sub(r"^\s*;\s*", "", t)  # sheet nối thêm "; ..." vào ô đang trống
     return re.sub(r"[ \t]+\n", "\n", t)
 
 def rows(raw, tab):

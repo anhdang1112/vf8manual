@@ -78,13 +78,13 @@
    ],
    "tip": "Khi chạy nhanh nên chọn khoảng cách bám xa hơn. Luôn giữ tay trên vô lăng và sẵn sàng phanh: ACC không thay bạn tránh va chạm.",
    "src": [
-    172,
-    176,
+    173,
     177,
     178,
     179,
     180,
-    186
+    181,
+    187
    ],
    "errk": [
     "gạt cần để bật/tắt ADAS",
@@ -123,11 +123,11 @@
    "avoid": [],
    "tip": "Đây là tính năng có thể không có trên mọi xe hoặc mọi khu vực. Luôn tự nhìn biển báo, đừng chỉ tin vào màn hình.",
    "src": [
-    187,
     188,
-    190,
+    189,
     191,
-    192
+    192,
+    193
    ],
    "errk": [
     "Nhận diện biển hạn chế tốc độ"
@@ -167,9 +167,9 @@
    "avoid": [],
    "tip": "Xuống dốc tốc độ xe vẫn có thể tăng quá tốc độ đặt. Bạn vẫn là người chịu trách nhiệm giữ đúng tốc độ.",
    "src": [
-    193,
     194,
-    195
+    195,
+    196
    ],
    "errk": [
     "Nhận diện biển hạn chế tốc độ"
@@ -227,18 +227,19 @@
    ],
    "tip": "Đây không phải xe tự lái. Luôn để tay trên vô lăng: xe dùng cảm biến trên vô lăng để biết bạn còn cầm lái.",
    "src": [
-    196,
     197,
     198,
-    200,
+    199,
     201,
     202,
-    203
+    203,
+    204
    ],
    "errk": [
     "gạt cần để bật/tắt ADAS",
     "phanh ảo trên cao tốc",
-    "bật ADAS đi cao tốc"
+    "bật ADAS đi cao tốc",
+    "hai tay cầm chặt vô lăng"
    ]
   },
   {
@@ -268,10 +269,12 @@
    "after": "Sau khi xe dừng: tự gọi eCall, kéo phanh đỗ điện tử, mở khóa cửa, rồi AESA tắt.",
    "tip": "Không dùng AESA như một cách dừng xe bình thường.",
    "src": [
-    204,
-    205
+    205,
+    206
    ],
-   "errk": []
+   "errk": [
+    "hai tay cầm chặt vô lăng"
+   ]
   },
   {
    "id": "lane",
@@ -316,20 +319,21 @@
    ],
    "tip": "Hệ thống không lái liên tục, chỉ chỉnh một lần khi xe lệch. Tay vẫn phải lái. Nếu thấy vô lăng bị kéo khó chịu, có thể tắt Hỗ trợ đánh lái để chỉ còn cảnh báo.",
    "src": [
-    206,
     207,
     208,
     209,
-    211,
+    210,
     212,
     213,
     214,
-    215
+    215,
+    216
    ],
    "errk": [
     "không nhận diện được làn đường",
     "giữ làn giằng vô lăng",
-    "có ga tự động thích ứng (ACC) và giữ làn"
+    "có ga tự động thích ứng (ACC) và giữ làn",
+    "hai tay cầm chặt vô lăng"
    ]
   },
   {
@@ -369,8 +373,8 @@
    ],
    "tip": "Mở cài đặt kiểm tra F-AEB đang BẬT. Đừng thử nghiệm bằng cách lao vào vật cản: hệ thống chỉ giảm mức độ va chạm, không đảm bảo tránh được.",
    "src": [
-    216,
-    217
+    217,
+    218
    ],
    "errk": [
     "phanh khẩn cấp dúi dụi"
@@ -407,9 +411,9 @@
    "avoid": [],
    "tip": "Cảm biến bẩn hoặc lệch có thể làm xe kêu nhầm. Giữ radar và camera sạch, không dán gì phía trước chúng.",
    "src": [
-    218,
     219,
-    220
+    220,
+    221
    ],
    "errk": []
   },
@@ -443,10 +447,10 @@
    "avoid": [],
    "tip": "Đèn trên gương không sáng chưa chắc là an toàn. Vẫn ngoái nhìn và xem gương trước khi chuyển làn.",
    "src": [
-    221,
     222,
     223,
-    224
+    224,
+    225
    ],
    "errk": [
     "Cảnh báo va chạm phía đuôi"
@@ -478,11 +482,11 @@
    "avoid": [],
    "tip": "Lùi thật chậm và nhìn cả gương lẫn camera. Giữ cảm biến và camera phía sau sạch.",
    "src": [
-    225,
     226,
     227,
     228,
-    230
+    229,
+    231
    ],
    "errk": [
     "cảnh báo phương tiện cắt ngang 'ảo'"
@@ -522,10 +526,10 @@
    "avoid": [],
    "tip": "Nhắc người ngồi sau nhìn gương hoặc ngoái lại trước khi mở cửa, nhất là trẻ em.",
    "src": [
-    231,
     232,
     233,
-    235
+    234,
+    236
    ],
    "errk": []
   },
@@ -568,15 +572,16 @@
    "avoid": [],
    "tip": "Đây không phải hệ thống an toàn, chỉ hỗ trợ đỗ xe. Không xịt nước áp lực cao thẳng vào cảm biến; cảm biến bẩn thì lau sạch.",
    "src": [
-    236,
-    239,
+    237,
     240,
     241,
     242,
-    243
+    243,
+    244
    ],
    "errk": [
-    "Tiến chậm vào tường lúc đỗ xe"
+    "Tiến chậm vào tường lúc đỗ xe",
+    "Cảm biến lùi/đỗ xe kêu inh ỏi"
    ]
   },
   {
@@ -605,9 +610,9 @@
    "avoid": [],
    "tip": "Lau ống kính thường xuyên và không dán đề can hay ốp cản che camera. Vẫn nhìn gương và quay lại nhìn khi lùi.",
    "src": [
-    244,
     245,
-    246
+    246,
+    247
    ],
    "errk": [
     "Camera 360 lúc nhận lúc không",
@@ -644,18 +649,19 @@
    ],
    "tip": "Giữ các camera sạch. Màn hình chỉ để tham khảo, vẫn phải nhìn xung quanh.",
    "src": [
-    247,
     248,
     249,
-    254,
-    255
+    250,
+    255,
+    256
    ],
    "errk": [
     "Camera 360 lúc nhận lúc không",
     "Đang lùi hoặc bật cam 360",
     "camera hiện trên màn phụ khi bật xi nhan",
     "Camera khi bật xi nhan chỉ hiện",
-    "Camera gương phải khi bật xi nhan"
+    "Camera gương phải khi bật xi nhan",
+    "chế độ camera 2D không tắt"
    ]
   },
   {
@@ -689,8 +695,8 @@
    "avoid": [],
    "tip": "Không lau camera trước kính bằng nước rửa kính hay dung dịch ăn mòn, không phủ lớp phủ lên kính chắn gió: có thể làm hệ thống chạy sai.",
    "src": [
-    256,
-    257
+    257,
+    258
    ],
    "errk": []
   },
@@ -715,10 +721,10 @@
    "avoid": [],
    "tip": "Thấy cảnh báo buồn ngủ thì dừng nghỉ thật, đừng chỉ tắt tiếng.",
    "src": [
-    258,
     259,
     260,
-    261
+    261,
+    262
    ],
    "errk": []
   }
@@ -764,11 +770,11 @@
     ]
    ],
    "src": [
-    177,
-    203,
-    196,
-    198,
-    197
+    178,
+    204,
+    197,
+    199,
+    198
    ]
   },
   {
@@ -801,12 +807,12 @@
     ]
    ],
    "src": [
-    207,
     208,
     209,
-    211,
-    214,
-    215
+    210,
+    212,
+    215,
+    216
    ]
   },
   {
@@ -834,11 +840,11 @@
     ]
    ],
    "src": [
-    218,
     219,
-    216,
-    204,
-    205
+    220,
+    217,
+    205,
+    206
    ]
   }
  ],
