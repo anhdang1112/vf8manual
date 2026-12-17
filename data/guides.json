@@ -2,7 +2,7 @@
 {
 "id": "sac",
 "g": "sac",
-"ic": "🔌",
+"ic": "plug",
 "t": "Sạc xe",
 "topic": "sac",
 "src": 707,
@@ -137,7 +137,7 @@
 {
 "id": "sac-di-dong",
 "g": "sac",
-"ic": "🏠",
+"ic": "home",
 "t": "Dùng bộ sạc di động",
 "topic": "sac",
 "src": 701,
@@ -214,7 +214,7 @@
 {
 "id": "khong-vao",
 "g": "sac",
-"ic": "🚫",
+"ic": "ban",
 "t": "Cắm sạc nhưng xe không sạc",
 "topic": "sac",
 "src": 716,
@@ -268,7 +268,7 @@
 {
 "id": "rut-sac",
 "g": "sac",
-"ic": "🔓",
+"ic": "unlock",
 "t": "Tay cầm sạc không nhả ra",
 "topic": "sac",
 "src": 714,
@@ -336,7 +336,7 @@
 {
 "id": "va-lop",
 "g": "lop",
-"ic": "🧴",
+"ic": "bottle",
 "t": "Vá lốp bằng bình dung dịch",
 "topic": "cuu-ho",
 "src": 871,
@@ -447,7 +447,7 @@
 {
 "id": "thay-lop",
 "g": "lop",
-"ic": "⭕",
+"ic": "tire",
 "t": "Thay lốp dự phòng",
 "topic": "cuu-ho",
 "src": 872,
@@ -648,7 +648,7 @@
 {
 "id": "cau-binh",
 "g": "dien",
-"ic": "⚡",
+"ic": "bolt",
 "t": "Kích bình ắc quy 12V",
 "topic": "ac-quy",
 "src": 876,
@@ -829,7 +829,7 @@
 {
 "id": "keo-che-do",
 "g": "keo",
-"ic": "🛻",
+"ic": "tow",
 "t": "Bật Chế độ Kéo xe",
 "topic": "cuu-ho",
 "src": 881,
@@ -891,7 +891,7 @@
 {
 "id": "moc-truoc",
 "g": "keo",
-"ic": "🪝",
+"ic": "hook",
 "t": "Lắp mắt kéo phía trước",
 "topic": "cuu-ho",
 "src": 884,
@@ -953,7 +953,7 @@
 {
 "id": "moc-sau",
 "g": "keo",
-"ic": "🪝",
+"ic": "hook",
 "t": "Lắp mắt kéo phía sau",
 "topic": "cuu-ho",
 "src": 885,

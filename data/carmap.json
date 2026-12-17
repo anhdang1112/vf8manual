@@ -1,0 +1,32 @@
+[
+{"id":"front","t":"Phía trước","img":"img/map/front.webp","w":545,"h":425,"pins":[
+{"x":28,"y":44,"t":"Nắp ca-pô","ic":"hood","h":"Nắp ca-pô"},
+{"x":7,"y":52,"t":"Cổng sạc (bên phải xe)","ic":"plug","topic":"sac"},
+{"x":18,"y":76,"t":"Camera, cảm biến đỗ xe","ic":"camera","topic":"do-xe"},
+{"x":45,"y":70,"t":"Đèn trước, xi nhan","ic":"bulb","topic":"den"},
+{"x":57,"y":81,"t":"Áp suất lốp","ic":"tire","topic":"ap-suat-lop"},
+{"x":40,"y":36,"t":"Gạt mưa, rửa kính","ic":"wiper","topic":"gat-mua"},
+{"x":70,"y":41,"t":"Gương ngoài","ic":"mirror","topic":"guong"},
+{"x":84,"y":35,"t":"Khóa, mở cửa","ic":"key","topic":"chia-khoa"}]},
+{"id":"rear","t":"Phía sau","img":"img/map/rear.webp","w":820,"h":425,"pins":[
+{"x":26,"y":38,"t":"Tay nắm, mở cửa","ic":"door","h":"Cửa xe Ngoại thất"},
+{"x":37,"y":21,"t":"Cửa sổ","ic":"window","h":"Điều khiển Cửa sổ"},
+{"x":47,"y":40,"t":"Khóa trẻ em cửa sau","ic":"child","h":"Khóa trẻ em cửa sau"},
+{"x":54,"y":73,"t":"Thủng lốp: vá, thay lốp","ic":"tire","href":"#/guide/nhom-lop"},
+{"x":70,"y":40,"t":"Đèn sau","ic":"bulb","h":"Đèn ngoại thất - Phía sau"},
+{"x":86,"y":38,"t":"Cốp (cửa hậu)","ic":"trunk","h":"Cửa hậu"},
+{"x":77,"y":71,"t":"Cảm biến, camera lùi","ic":"radar","topic":"do-xe"},
+{"x":92,"y":66,"t":"Móc kéo xe","ic":"hook","href":"#/guide/nhom-keo"}]},
+{"id":"inside","t":"Trong xe","img":"img/map/inside.webp","w":640,"h":479,"pins":[
+{"x":17,"y":52,"t":"Nút trên vô lăng","ic":"steering","topic":"vo-lang"},
+{"x":25,"y":40,"t":"Màn hình lái, đèn báo","ic":"telltale","href":"#/lights"},
+{"x":42,"y":44,"t":"Cần số, chế độ lái","ic":"lever","topic":"can-so"},
+{"x":50,"y":34,"t":"Màn hình giải trí","ic":"screen","topic":"man-hinh"},
+{"x":67,"y":39,"t":"Điều hòa","ic":"snow","topic":"dieu-hoa"},
+{"x":59,"y":9,"t":"Gương trong xe","ic":"mirror","h":"Gương chiếu hậu trong xe"},
+{"x":73,"y":53,"t":"Hộc đồ ghế phụ","ic":"box","h":"Hộc để đồ phía ghế phụ"},
+{"x":54,"y":65,"t":"Sạc không dây","ic":"mobile","h":"Sạc không dây (nếu được trang bị)"},
+{"x":71,"y":83,"t":"Bệ tỳ tay, ngăn chứa đồ","ic":"box","h":"Bệ tỳ tay trung tâm"},
+{"x":36,"y":90,"t":"Chỉnh ghế","ic":"seat","topic":"ghe"},
+{"x":16,"y":78,"t":"Phanh tay, giữ phanh","ic":"parking","topic":"phanh-tay"}]}
+]

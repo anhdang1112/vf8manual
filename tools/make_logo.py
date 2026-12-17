@@ -2,7 +2,7 @@
   python tools/make_logo.py            -> dùng ảnh VF 8 tools/assets/car-photo.png (1024x768), xóa watermark góc dưới (mặc định)
   python tools/make_logo.py --vector   -> logo vector tự vẽ (SUV trắng nóc đen)
   python tools/make_logo.py --photo    -> ảnh xe cũ tools/assets/car.png (120x100, mềm)
-Ra: icons/logo.svg, icons/icon-192.png, icons/icon-512.png, icons/logo.png, img/interior.jpg"""
+Ra: icons/logo.svg, icons/icon-192.png, icons/icon-512.png, icons/logo.png"""
 import sys
 from pathlib import Path
 import numpy as np
@@ -107,5 +107,4 @@ for s in (192, 512):
 make(128).save(ROOT / "icons/logo.png")
 (ROOT / "icons/logo.svg").write_text(svg(), encoding="utf8")
 (ROOT / "img").mkdir(exist_ok=True)
-Image.open(ROOT / "tools/assets/interior.png").convert("RGB").save(ROOT / "img/interior.jpg", quality=80, optimize=True)
 print("ok", "photo" if "--photo" in sys.argv else "vector" if "--vector" in sys.argv else "vf8")

@@ -47,12 +47,12 @@ function lightSheet(l, from) {
   const el = document.createElement("div");
   el.id = "sheet";
   el.innerHTML = `<div class="shback"></div><section class="shbox" role="dialog" aria-modal="true" aria-labelledby="sht">
-    <div class="shtop"><span class="lic big">${lightImg(l)}</span><h2 id="sht">${esc(l.t)}</h2><button class="shx" aria-label="Đóng">✕</button></div>
+    <div class="shtop"><span class="lic big">${lightImg(l)}</span><h2 id="sht">${esc(l.t)}</h2><button class="shx" aria-label="Đóng">${ico("close")}</button></div>
     <p>Chạm vào thông báo bật lên trên màn hình lái để xem chi tiết và hành động xe khuyến nghị.</p>
     <p class="note">HDSD chỉ ghi tên đèn này, không ghi cách xử lý riêng.</p>
     ${isFault(l) ? callBtn() : ""}
-    ${t ? `<a class="shlink" href="#/topic/${t.id}"><span>${t.ic}</span><b>Đọc mục: ${esc(t.t)}</b><span class="gch">›</span></a>` : ""}
-    ${sec ? `<a class="shlink" href="#/section/${sec.lv2}/${sec.id}"><span>📖</span><b>Đọc mục: ${esc(l.sect)}</b><span class="gch">›</span></a>` : ""}
+    ${t ? `<a class="shlink" href="#/topic/${t.id}"><span>${ico(t.ic)}</span><b>Đọc mục: ${esc(t.t)}</b><span class="gch">›</span></a>` : ""}
+    ${sec ? `<a class="shlink" href="#/section/${sec.lv2}/${sec.id}"><span>${ico("book")}</span><b>Đọc mục: ${esc(l.sect)}</b><span class="gch">›</span></a>` : ""}
     ${errs.length ? `<h3>Chủ xe đã gặp</h3>${errs.map(e => errCard(e)).join("")}<p class="note">Thông tin cộng đồng, không phải chính hãng VinFast.</p>` : ""}
   </section>`;
   document.body.appendChild(el);
@@ -75,28 +75,28 @@ window.addEventListener("hashchange", sheetClose);
 
 /* ---------- Xe đang gặp sự cố ---------- */
 const HELP = [
-  {ic: "🚨", t: "Có đèn lạ sáng trên màn hình lái", d: "Tra theo biểu tượng và màu", href: "#/lights"},
-  {ic: "⚡", t: "Xe không lên điện, hết ắc quy 12V", d: "Kích bình từng bước", href: "#/guide/cau-binh"},
-  {ic: "⭕", t: "Thủng lốp", d: "Vá hoặc thay lốp từng bước", href: "#/guide/nhom-lop"},
-  {ic: "🛻", t: "Cần kéo xe", d: "Cách kéo được phép, lắp mắt kéo", href: "#/guide/nhom-keo"},
-  {ic: "🆘", t: "Va chạm, cần gọi khẩn cấp từ xe", d: "Nút SOS trên xe (nếu có)", href: "#/topic/lien-he"},
-  {ic: "🌊", t: "Gặp đường ngập nước", d: "Lưu ý trước khi đi qua", href: "#/topic/ngap-nuoc"},
-  {ic: "🔌", t: "Sạc không vào, tay cầm sạc bị kẹt", d: "Xử lý từng bước", href: "#/guide/nhom-sac"},
-  {ic: "🗝️", t: "Không nhận chìa, cửa hoặc app trục trặc", d: "Lỗi chủ xe đã gặp", g: "Khóa / Chìa khóa / App"},
-  {ic: "🖥️", t: "Màn hình đơ, mất tiếng", d: "Lỗi chủ xe đã gặp", g: "Màn hình / Giải trí"}
+  {ic: "telltale", t: "Có đèn lạ sáng trên màn hình lái", d: "Tra theo biểu tượng và màu", href: "#/lights"},
+  {ic: "bolt", t: "Xe không lên điện, hết ắc quy 12V", d: "Kích bình từng bước", href: "#/guide/cau-binh"},
+  {ic: "tire", t: "Thủng lốp", d: "Vá hoặc thay lốp từng bước", href: "#/guide/nhom-lop"},
+  {ic: "tow", t: "Cần kéo xe", d: "Cách kéo được phép, lắp mắt kéo", href: "#/guide/nhom-keo"},
+  {ic: "help", t: "Va chạm, cần gọi khẩn cấp từ xe", d: "Nút SOS trên xe (nếu có)", href: "#/topic/lien-he"},
+  {ic: "waves", t: "Gặp đường ngập nước", d: "Lưu ý trước khi đi qua", href: "#/topic/ngap-nuoc"},
+  {ic: "plug", t: "Sạc không vào, tay cầm sạc bị kẹt", d: "Xử lý từng bước", href: "#/guide/nhom-sac"},
+  {ic: "key", t: "Không nhận chìa, cửa hoặc app trục trặc", d: "Lỗi chủ xe đã gặp", g: "Khóa / Chìa khóa / App"},
+  {ic: "screen", t: "Màn hình đơ, mất tiếng", d: "Lỗi chủ xe đã gặp", g: "Màn hình / Giải trí"}
 ];
 function helpView() {
   app.innerHTML = `<a class="back" href="#/">‹ Trang chủ</a>
     <h1 class="ph">Xe đang gặp sự cố</h1>
     <p class="asd">Dừng xe ở nơi an toàn trước, rồi chọn tình huống bên dưới.</p>
     ${callBtn()}
-    <div class="rows">${HELP.map(h => `<a href="${h.g ? "#/errors/" + encodeURIComponent(h.g) : h.href}"><span class="ric">${h.ic}</span><span class="rtx"><b>${h.t}</b><small>${h.d}</small></span><span class="gch">›</span></a>`).join("")}
-      <a href="#/errors"><span class="ric">🛠️</span><span class="rtx"><b>Lỗi khác</b><small>Tìm trong ${ERRS.length} lỗi chủ xe đã báo</small></span><span class="gch">›</span></a></div>`;
+    <div class="rows">${HELP.map(h => `<a href="${h.g ? "#/errors/" + encodeURIComponent(h.g) : h.href}"><span class="ric">${ico(h.ic)}</span><span class="rtx"><b>${h.t}</b><small>${h.d}</small></span><span class="gch">›</span></a>`).join("")}
+      <a href="#/errors"><span class="ric">${ico("wrench")}</span><span class="rtx"><b>Lỗi khác</b><small>Tìm trong ${ERRS.length} lỗi chủ xe đã báo</small></span><span class="gch">›</span></a></div>`;
   window.scrollTo(0, 0);
 }
 
 // Câu hỏi nhắc tới đèn báo -> lối tắt sang trang tra theo biểu tượng
 function lightHint(q) {
   if (!LIGHTS.length || !/ (den (canh bao|bao|tren|la|taplo)|taplo|bieu tuong) /.test(" " + words(q).join(" ") + " ")) return "";
-  return `<div class="ahint"><a href="#/lights"><span>🚨</span><span><b>Tra đèn theo biểu tượng</b><small>Chạm vào hình giống đèn đang sáng trên xe</small></span><span class="gch">›</span></a></div>`;
+  return `<div class="ahint"><a href="#/lights"><span>${ico("telltale")}</span><span><b>Tra đèn theo biểu tượng</b><small>Chạm vào hình giống đèn đang sáng trên xe</small></span><span class="gch">›</span></a></div>`;
 }

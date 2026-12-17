@@ -5,7 +5,7 @@ Dữ liệu lấy từ HDSD chính hãng (API công khai `omapi.vinfastauto.com`
 
 - Hỏi đáp = tìm mục khớp nhất trong HDSD (BM25, bỏ dấu tiếng Việt) rồi hiện tóm tắt sẵn + nguyên văn + link bản gốc. Không gọi AI lúc chạy nên không cần API key và không bịa theo câu hỏi.
 - Chạy thử: `python -m http.server 8765` rồi mở http://localhost:8765 (PWA cần HTTPS hoặc localhost).
-- Cập nhật khi VinFast sửa HDSD: `python tools/build_data.py` -> `python tools/make_units.py` -> nhờ Claude tóm tắt lại các batch trong `tools/work/` (ghi `sum_N.json`) -> `python tools/merge_summaries.py` -> `python tools/build_images.py` (tải và nén sơ đồ minh họa vào `img/`) -> `python tools/build_fighash.py` -> `python tools/build_lights.py` -> `python tools/build_guides.py` -> `python tools/check_topics.py` -> `python tools/check_adas.py` (bắt buộc: VinFast đổi mã mục mỗi bản HDSD, `topics.js` phải sửa theo; nhớ tăng `APP_VERSION` trong app.js, `?v=` trong index.html và `V` trong sw.js)
+- Cập nhật khi VinFast sửa HDSD: `python tools/build_data.py` -> `python tools/make_units.py` -> nhờ Claude tóm tắt lại các batch trong `tools/work/` (ghi `sum_N.json`) -> `python tools/merge_summaries.py` -> `python tools/build_images.py` (tải và nén sơ đồ minh họa vào `img/`) -> `python tools/build_fighash.py` -> `python tools/build_lights.py` -> `python tools/build_guides.py` -> `python tools/check_topics.py` -> `python tools/check_adas.py` -> `python tools/check_icons.py` (bắt buộc: VinFast đổi mã mục mỗi bản HDSD, `topics.js` phải sửa theo; nhớ tăng `APP_VERSION` trong app.js, `?v=` trong index.html và `V` trong sw.js)
   - Uid đơn vị (`u000`...) đánh lại theo thứ tự mỗi lần chạy `make_units.py`, nên sao lưu `tools/work/` cũ trước. Chỉ tóm tắt lại đơn vị có nội dung đổi: đơn vị có text giống hệt bản cũ thì dùng lại tóm tắt cũ (khớp theo text, không theo uid). Lần cập nhật 27/11/2026 (bản `VF8_New 1.3_PY26_VN_VI_1.0.2`): 359/389 dùng lại, 30 sửa. Lần 17/12/2026 (thêm mục 'Khóa tự động khi rời xe'): 388/390 dùng lại, 2 viết mới; id đoạn từ 20 trở đi tăng 1.
   - Ảnh không còn dùng sau khi VinFast thay sơ đồ: xóa khỏi `img/` và `img/t/` (đối chiếu `data/figs.json`).
 - Sửa danh mục chức năng: `topics.js` (chỉ trỏ tới mục có sẵn trong HDSD).
@@ -41,8 +41,14 @@ Dữ liệu lấy từ HDSD chính hãng (API công khai `omapi.vinfastauto.com`
 - `data/lights.json` + `img/l/` do `tools/build_lights.py` tạo từ bảng đèn báo trong HDSD, được sw.js lưu sẵn để dùng khi mất mạng. HDSD chỉ ghi tên đèn: KHÔNG tự thêm lời khuyên chạy tiếp hay dừng xe.
 - Trang lỗi: `#/errors` là tổng quan (nhóm + 5 lỗi nhiều người gặp), `#/errors/<nhóm>` là danh sách, hiện 12 lỗi mỗi lần.
 
+## Icon, Chạm vào xe, Của tôi
+- Icon: `icons.js` (bộ nét tự vẽ 24x24). Dữ liệu ghi TÊN icon (`ic: "plug"`), chỗ in gọi `ico(tên)`. Không dùng emoji trong giao diện. `tools/check_icons.py` soát tên icon và điểm chạm.
+- Màu: một màu nhấn xanh; đỏ đặc chỉ dành cho nút khẩn cấp và khung cảnh báo; vàng cho lưu ý.
+- `carmap.js` + `data/carmap.json` (`#/car/<front|rear|inside>`): tọa độ theo % hình, trỏ bằng chủ đề / tiêu đề HDSD / đường dẫn. Hình: `python tools/build_carmap.py` (ngoại thất từ HDSD, nội thất từ `tools/assets/interior.png`).
+- `me.js` (`#/me`): tiến độ, yêu thích, đã xem, câu đã hỏi, giao diện sáng/tối. Thanh đáy 4 mục: Trang chủ, Tra cứu, Sự cố, Của tôi; Menu ở góc trên phải.
+
 ## Cấu trúc giao diện
 - `app.js`: dữ liệu, tìm kiếm (BM25), các màn hình chính. `menu.js`: thẻ nhóm, trang nhóm, menu. `nav.js`: thanh điều hướng đáy, trang Hỏi (gợi ý + giọng nói), Mới lái xe, Gần đây/Yêu thích, theme, lightbox. `errors.js`: Lỗi thường gặp. `adas.js`: Hiểu ADAS. `checklist.js`: Checklist khi nhận xe.
 - Dữ liệu người dùng (yêu thích, đã xem, lịch sử hỏi, theme) chỉ lưu trên máy (localStorage), không gửi đi đâu.
-- Logo/icon: ảnh `tools/assets/car-photo.png` -> `python tools/make_logo.py` (cắt vuông + xóa watermark góc dưới; `--vector` để dùng logo vector). Ảnh nền hero: `tools/assets/interior.png`.
+- Logo/icon: ảnh `tools/assets/car-photo.png` -> `python tools/make_logo.py` (cắt vuông + xóa watermark góc dưới; `--vector` để dùng logo vector).
 - Dấu vân tay ảnh để chọn ảnh đại diện khác nhau: `data/fighash.json` (dHash 64 bit từ `img/t/*.webp`).

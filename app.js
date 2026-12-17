@@ -122,7 +122,7 @@ function fmtSum(t, info) {
   const flush = () => { if (ul.length) { out += `<ul class="bl">${ul.join("")}</ul>`; ul = []; } };
   lines.forEach(l => {
     if (l.startsWith("•")) ul.push(fmtBullet(l.replace(/^•\s*/, "")));
-    else if (l.startsWith("⚠️")) { if (info && info.boxes.length) return;  flush(); out += `<div class="warnbox"><span>⚠️</span><p>${esc(l.replace(/^⚠️\s*/, ""))}</p></div>`; }
+    else if (l.startsWith("⚠️")) { if (info && info.boxes.length) return;  flush(); out += `<div class="warnbox"><span>${ico("alert")}</span><p>${esc(l.replace(/^⚠️\s*/, ""))}</p></div>`; }
     else { flush(); out += `<p>${emph(l)}</p>`; }
   });
   flush();
@@ -135,7 +135,7 @@ function figStrip(u, title) {
   if (!f || !f.length) return "";
   const alt = "Sơ đồ minh họa: " + (title || "từ Hướng dẫn sử dụng");
   return `<div class="figs${f.length > 1 ? " multi" : ""}">${f.slice(0, 8).map(x => `<img src="${x}" alt="${esc(alt)}" loading="lazy" data-zoom="${x}">`).join("")}</div>
-    <div class="figmeta">${f.length > 1 ? `<span>${f.length} hình · vuốt ngang để xem</span>` : ""}<button type="button" class="legend" data-legend="1">🔢 Xem chú giải số trong hình</button></div>`;
+    <div class="figmeta">${f.length > 1 ? `<span>${f.length} hình · vuốt ngang để xem</span>` : ""}<button type="button" class="legend" data-legend="1">${ico("hash")} Xem chú giải số trong hình</button></div>`;
 }
 
 const UNIT_CHUNKS = new Map(), UINFO = new Map();
@@ -228,13 +228,6 @@ const findTopic = id => TOPIC_GROUPS.flatMap(g => g.topics).find(x => x.id === i
 
 function homeView() {
   const resume = resumeCard();
-  const rows = [
-    ["🚀", "Mới lái xe? Bắt đầu từ đây", "8 việc cần biết trước lần lái đầu", "#/start"],
-    ["👣", "Làm theo từng bước", "Sạc, vá lốp, kích bình, kéo xe", "#/guide"],
-    ["📋", "Checklist khi nhận xe", "Kiểm tại đại lý, cài đặt, tuần đầu", "#/checklist"],
-    ["🧠", "Hiểu ADAS cho người mới", `${ADAS.cards.length} hệ thống hỗ trợ lái`, "#/adas"],
-    ["🛠️", "Lỗi thường gặp", `${ERRS.length} lỗi chủ xe đã báo và cách xử lý`, "#/errors"]
-  ].filter(r => r[3] !== resume.href);
   app.innerHTML = `
     ${safetyTip()}
     <section class="hero">
@@ -244,11 +237,11 @@ function homeView() {
         <button type="submit" aria-label="Hỏi">Hỏi</button>
       </form>
     </section>
-    <section class="sos" aria-label="Cần gấp"><a class="main" href="#/help"><span>🆘</span><b>Xe đang gặp sự cố</b></a><a href="#/lights"><span>🚨</span><b>Đèn nào đang sáng?</b></a></section>
+    <section class="sos" aria-label="Cần gấp"><a class="main" href="#/help"><span>${ico("help")}</span><b>Xe đang gặp sự cố</b></a><a href="#/lights"><span>${ico("telltale")}</span><b>Đèn nào đang sáng?</b></a></section>
     ${resume.html}
+    ${carCard()}
     ${recentRows()}
     ${groupCards()}
-    <section class="tg"><h2>Hướng dẫn cho chủ xe</h2><div class="rows">${rows.map(([ic, t, d, h]) => `<a href="${h}"><span class="ric">${ic}</span><span class="rtx"><b>${t}</b><small>${d}</small></span><span class="gch">›</span></a>`).join("")}</div></section>
     <p class="note">Tóm tắt do Claude soạn sẵn từ Hướng dẫn sử dụng chính hãng; luôn có nút xem nguyên văn để đối chiếu.</p>`;
   bindAsk();
   bindHome();
@@ -257,14 +250,14 @@ function homeView() {
 
 // Việc đang làm dở: checklist nhận xe (phần đầu tiên chưa xong) -> Mới lái xe -> không hiện gì
 function resumeCard() {
-  const card = (href, ic, t, n, tot) => ({href, html: `<a class="startcard" href="${href}"><span class="sci">${ic}</span><span class="sct"><b>${t}</b><small>Đã xong ${n}/${tot}</small><i style="--p:${Math.round(n / tot * 100)}%"></i></span><span class="gch">›</span></a>`});
+  const card = (href, ic, t, n, tot) => ({href, html: `<a class="startcard" href="${href}"><span class="sci">${ico(ic)}</span><span class="sct"><b>${t}</b><small>Đã xong ${n}/${tot}</small><i style="--p:${Math.round(n / tot * 100)}%"></i></span><span class="gch">›</span></a>`});
   const cs = CKL.sections.filter(s => !s.repeat);
   if (cs.some(s => ckCount(s))) {
     const s = cs.find(x => ckCount(x) && ckCount(x) < x.items.length) || cs.find(x => ckCount(x) < x.items.length);
     if (s) return card("#/checklist", s.ic, "Làm tiếp: " + esc(s.t), ckCount(s), s.items.length);
   }
   const n = START_STEPS.filter(s => startDone()[s.id]).length;
-  return n < START_STEPS.length ? card("#/start", "🚀", n ? "Làm tiếp: Mới lái xe" : "Mới lái xe? Bắt đầu từ đây", n, START_STEPS.length) : {href: "", html: ""};
+  return n < START_STEPS.length ? card("#/start", "flag", n ? "Làm tiếp: Mới lái xe" : "Mới lái xe? Bắt đầu từ đây", n, START_STEPS.length) : {href: "", html: ""};
 }
 
 function topicView(id) {
@@ -274,7 +267,7 @@ function topicView(id) {
   const gi = TOPIC_GROUPS.findIndex(g => g.topics.includes(t)), g = TOPIC_GROUPS[gi];
   const chunks = topicChunks(t);
   app.innerHTML = `<a class="back" href="#/group/${gi}">‹ ${esc(g.name)}</a>
-    <header class="thead g${gi}"><span class="tic">${t.ic}</span><div class="tht"><h1>${esc(t.t)}</h1><p>${esc(g.name)}</p></div><button class="fav" data-fav="${t.id}" aria-label="Lưu yêu thích" aria-pressed="false">☆</button></header>
+    <header class="thead g${gi}"><span class="tic">${ico(t.ic)}</span><div class="tht"><h1>${esc(t.t)}</h1><p>${esc(g.name)}</p></div><button class="fav" data-fav="${t.id}" aria-label="Lưu yêu thích" aria-pressed="false">☆</button></header>
     ${CALL_TOPICS.has(id) ? callBtn() : ""}${guideLinks(id)}
     ${chunks.length ? renderGroups(chunks) : `<p class="empty">Không tìm thấy nội dung. Hãy mở bản gốc.</p>`}
     <div class="actions"><a class="btn ghost" target="_blank" rel="noopener" href="${chunks[0] ? officialUrl(chunks[0]) : OFFICIAL}">Mở bản gốc của VinFast ↗</a></div>`;
@@ -327,7 +320,9 @@ function route() {
   else if (kind === "help") helpView();
   else if (kind === "guide" && GUIDES.length) a && !a.startsWith("nhom-") ? guideView(a, +b || 0) : guideListView(a ? a.slice(5) : "");
   else if (kind === "lights" && LIGHTS.length) lightsView();
-  else if (kind === "checklist") checklistView();
+  else if (kind === "checklist") checklistView(a);
+  else if (kind === "me") meView();
+  else if (kind === "car" && CARMAP.length) carView(a);
   else if (kind === "adas") a ? adasCardView(a) : adasView();
   else if (kind === "search") searchView();
   else if (kind === "start") startView();
@@ -349,6 +344,7 @@ async function init() {
     ADAS = await (await fetch("data/adas.json")).json().catch(() => ADAS);
     CKL = await (await fetch("data/checklist.json")).json().catch(() => CKL);
     GUIDES = await (await fetch("data/guides.json")).json().catch(() => []);
+    CARMAP = await (await fetch("data/carmap.json")).json().catch(() => []);
     LIGHTS = await (await fetch("data/lights.json")).json().catch(() => []);
   } catch (e) {
     app.innerHTML = `<p class="empty">Không tải được dữ liệu hướng dẫn. Kiểm tra kết nối rồi tải lại trang.</p>`;
@@ -364,7 +360,7 @@ async function init() {
   offlineHint();
 }
 init();
-const APP_VERSION = "v18 · 17/12/2026";
+const APP_VERSION = "v19 · 17/12/2026";
 $(".foot").insertAdjacentHTML("beforeend", `<span class="ver">Phiên bản app: ${APP_VERSION}</span>`);
 if ("serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;

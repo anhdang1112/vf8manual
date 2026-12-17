@@ -5,13 +5,13 @@ let ERRS = [];
 const EF = {q: "", status: "", group: "", tips: false}; // bộ lọc đang chọn
 
 const ST = [
-  {key: "ok", label: "Đã có cách fix", short: "Đã fix", ic: "✅"},
-  {key: "tmp", label: "Có cách xử lý tạm", short: "Xử lý tạm", ic: "🩹"},
-  {key: "wait", label: "Chờ VinFast xử lý", short: "Chờ VinFast", ic: "⏳"},
-  {key: "none", label: "Chưa có cách fix", short: "Chưa có cách fix", ic: "❗"}
+  {key: "ok", label: "Đã có cách fix", short: "Đã fix", ic: "check"},
+  {key: "tmp", label: "Có cách xử lý tạm", short: "Xử lý tạm", ic: "bandage"},
+  {key: "wait", label: "Chờ VinFast xử lý", short: "Chờ VinFast", ic: "hourglass"},
+  {key: "none", label: "Chưa có cách fix", short: "Chưa có cách fix", ic: "alert"}
 ];
 const stKey = s => (ST.find(x => x.label === s) || {key: "unk"}).key;
-const stInfo = s => ST.find(x => x.label === s) || {short: s || "Chưa rõ", ic: "•"};
+const stInfo = s => ST.find(x => x.label === s) || {short: s || "Chưa rõ", ic: ""};
 const isTip = e => /Góp ý/.test(e.cat);
 const notBug = e => /Không phải lỗi/.test(e.cat);
 
@@ -26,18 +26,18 @@ function errLines(t) {
 function errCard(e, open) {
   const si = stInfo(e.status), k = stKey(e.status);
   const blocks = [];
-  if (e.ctx) blocks.push(`<div class="eb"><h5>📍 Hoàn cảnh xảy ra</h5>${errLines(e.ctx)}</div>`);
-  if (e.tmp) blocks.push(`<div class="eb tmp"><h5>🩹 Cách xử lý tạm</h5>${errLines(e.tmp)}</div>`);
-  if (e.fix) blocks.push(`<div class="eb fix"><h5>🔧 Cách fix triệt để${e.where ? ` <span class="where">${esc(e.where)}</span>` : ""}</h5>${errLines(e.fix)}</div>`);
+  if (e.ctx) blocks.push(`<div class="eb"><h5>${ico("pin")} Hoàn cảnh xảy ra</h5>${errLines(e.ctx)}</div>`);
+  if (e.tmp) blocks.push(`<div class="eb tmp"><h5>${ico("bandage")} Cách xử lý tạm</h5>${errLines(e.tmp)}</div>`);
+  if (e.fix) blocks.push(`<div class="eb fix"><h5>${ico("wrench")} Cách fix triệt để${e.where ? ` <span class="where">${esc(e.where)}</span>` : ""}</h5>${errLines(e.fix)}</div>`);
   if (!e.tmp && !e.fix) blocks.push(`<div class="eb none"><h5>Chưa có hướng dẫn</h5><p>Chưa ai ghi nhận cách xử lý cho lỗi này. Nếu liên quan an toàn, hãy mang xe ra xưởng VinFast.</p></div>`);
   const meta = [];
   if (e.ver) meta.push(`Phần mềm ${esc(e.ver)}`);
   if (e.date) meta.push(`Báo ngày ${esc(e.date)}`);
   return `<details class="ecard st-${k}"${open ? " open" : ""}>
     <summary>
-      <div class="erow"><span class="spill st-${k}">${si.ic} ${esc(si.short)}</span>${e.n ? `<span class="epl">👥 ${e.n} người gặp</span>` : ""}${notBug(e) ? `<span class="enb">Có thể không phải lỗi</span>` : ""}</div>
+      <div class="erow"><span class="spill st-${k}">${ico(si.ic)} ${esc(si.short)}</span>${e.n ? `<span class="epl">${ico("users")} ${e.n} người gặp</span>` : ""}${notBug(e) ? `<span class="enb">Có thể không phải lỗi</span>` : ""}</div>
       <div class="etitle">${esc(e.desc)}</div>
-      ${(() => { const pv = (e.tmp || e.fix || "").split(/[.;\n]/)[0].trim(); return pv ? `<div class="eprev">${e.tmp ? "🩹" : "🔧"} ${esc(pv.length > 100 ? pv.slice(0, 98) + "…" : pv)}</div>` : ""; })()}
+      ${(() => { const pv = (e.tmp || e.fix || "").split(/[.;\n]/)[0].trim(); return pv ? `<div class="eprev">${e.tmp ? ico("bandage") : ico("wrench")} ${esc(pv.length > 100 ? pv.slice(0, 98) + "…" : pv)}</div>` : ""; })()}
       <div class="egrp">${esc(e.group)}</div>
     </summary>
     <div class="ebody">${blocks.join("")}${meta.length ? `<p class="emeta">${meta.join(" · ")}</p>` : ""}</div>
@@ -47,7 +47,7 @@ function errCard(e, open) {
 // ngày báo mới nhất trong dữ liệu (dd/mm/yyyy) -> tự cập nhật mỗi lần chạy tools/build_errors.py
 const errLastDate = () => ERRS.map(e => e.date).filter(d => /^\d\d\/\d\d\/\d{4}$/.test(d))
   .sort((a, b) => a.split("/").reverse().join("").localeCompare(b.split("/").reverse().join(""))).pop() || "";
-const errDisclaimer = () => `<div class="edisc"><span>⚠️</span><p><b>Chủ xe chia sẻ, không phải hướng dẫn chính hãng VinFast.</b> Lỗi phanh, lái, pin, túi khí: mang xe ra xưởng kiểm tra.${errLastDate() ? ` <small>Cập nhật đến ${errLastDate()}.</small>` : ""}</p></div>`;
+const errDisclaimer = () => `<div class="edisc"><span>${ico("alert")}</span><p><b>Chủ xe chia sẻ, không phải hướng dẫn chính hãng VinFast.</b> Lỗi phanh, lái, pin, túi khí: mang xe ra xưởng kiểm tra.${errLastDate() ? ` <small>Cập nhật đến ${errLastDate()}.</small>` : ""}</p></div>`;
 
 function errFiltered() {
   const toks = words(EF.q).filter(w => !STOP.has(w));
@@ -73,7 +73,7 @@ function errList(max = EPAGE) {
   if (!list.length) { $("#elist").innerHTML = `<p class="empty">Không có lỗi nào khớp bộ lọc. Thử bỏ bớt bộ lọc hoặc đổi từ khóa.</p>`; return; }
   if (idle) {
     const gs = [...new Set(ERRS.map(e => e.group))].map(g => [g, list.filter(e => e.group === g).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
-    $("#elist").innerHTML = `<h2>Chọn nhóm</h2><div class="rows">${gs.map(([g, n]) => `<a href="#/errors/${encodeURIComponent(g)}"><span class="ric">${EG_IC[g] || "🛠️"}</span><span class="rtx"><b>${esc(g)}</b></span><span class="rn">${n}</span><span class="gch">›</span></a>`).join("")}</div>
+    $("#elist").innerHTML = `<h2>Chọn nhóm</h2><div class="rows">${gs.map(([g, n]) => `<a href="#/errors/${encodeURIComponent(g)}"><span class="ric">${ico(EG_IC[g] || "wrench")}</span><span class="rtx"><b>${esc(g)}</b></span><span class="rn">${n}</span><span class="gch">›</span></a>`).join("")}</div>
       <h2>Nhiều người gặp nhất</h2>${list.slice(0, 5).map(e => errCard(e)).join("")}`;
     return;
   }
@@ -81,13 +81,13 @@ function errList(max = EPAGE) {
   const more = $("#emore");
   if (more) more.onclick = () => { const first = max; errList(max + EPAGE); const c = $("#elist").children[first]; if (c) c.querySelector("summary").focus(); };
 }
-const EG_IC = {"ADAS / Cảm biến / Camera": "📷", "Đèn / Điện": "💡", "Điều hòa": "❄️", "Động cơ điện / Truyền động": "⚙️", "Khóa / Chìa khóa / App": "🗝️", "Lốp / Mâm": "⭕", "Màn hình / Giải trí": "🖥️", "Nội thất / Ghế": "💺", "Phần mềm / OTA": "⬇️", "Phanh / Treo / Lái": "🛑", "Pin / Sạc": "🔋", "Thân vỏ / Sơn": "🚘"};
+const EG_IC = {"ADAS / Cảm biến / Camera": "camera", "Đèn / Điện": "bulb", "Điều hòa": "snow", "Động cơ điện / Truyền động": "settings", "Khóa / Chìa khóa / App": "key", "Lốp / Mâm": "tire", "Màn hình / Giải trí": "screen", "Nội thất / Ghế": "seat", "Phần mềm / OTA": "app", "Phanh / Treo / Lái": "stop", "Pin / Sạc": "battery", "Thân vỏ / Sơn": "car"};
 
 function errChips() {
   const cnt = (f) => ERRS.filter(e => (EF.tips || !isTip(e)) && f(e)).length;
   const sChips = [{label: "", short: "Tất cả", ic: "", key: "all"}, ...ST].map(s => {
     const n = cnt(e => !s.label || e.status === s.label);
-    return `<button class="fchip st-${s.key}${(EF.status || "") === s.label ? " on" : ""}" data-st="${esc(s.label)}">${s.ic ? s.ic + " " : ""}${esc(s.short)} <i>${n}</i></button>`;
+    return `<button class="fchip st-${s.key}${(EF.status || "") === s.label ? " on" : ""}" data-st="${esc(s.label)}">${ico(s.ic)}${esc(s.short)} <i>${n}</i></button>`;
   }).join("");
   const groups = [...new Set(ERRS.map(e => e.group))].sort((a, b) => ERRS.filter(e => e.group === b).length - ERRS.filter(e => e.group === a).length);
   const gChips = [`<button class="fchip${EF.group ? "" : " on"}" data-g="">Mọi nhóm</button>`, ...groups.map(g => `<button class="fchip${EF.group === g ? " on" : ""}" data-g="${esc(g)}">${esc(g)} <i>${cnt(e => e.group === g)}</i></button>`)].join("");
@@ -100,7 +100,7 @@ function errChips() {
 function errorsBanner() {
   if (!ERRS.length) return "";
   const open = ERRS.filter(e => e.status !== "Đã có cách fix" && !isTip(e)).length;
-  return `<a class="ebanner" href="#/errors"><span class="ebi">🛠️</span><span class="ebt"><b>Lỗi thường gặp & cách khắc phục</b><small>${ERRS.length} lỗi chủ xe VF 8 All New đã báo · tìm theo triệu chứng</small></span><span class="ebg">›</span></a>`;
+  return `<a class="ebanner" href="#/errors"><span class="ebi">${ico("wrench")}</span><span class="ebt"><b>Lỗi thường gặp & cách khắc phục</b><small>${ERRS.length} lỗi chủ xe VF 8 All New đã báo · tìm theo triệu chứng</small></span><span class="ebg">›</span></a>`;
 }
 
 function errorsView(group = "") {
@@ -139,5 +139,5 @@ function errorHits(q) {
     return {e, s, inDesc};
   }).filter(x => x.inDesc >= Math.ceil(toks.length * 0.6) && x.s >= Math.min(5, toks.length * 3)).sort((a, b) => b.s - a.s || b.e.n - a.e.n).slice(0, 3);
   if (!scored.length) return "";
-  return `<section class="eask"><h2>🛠️ Chủ xe cũng từng gặp</h2>${scored.map(x => errCard(x.e)).join("")}<a class="btn ghost" href="#/errors">Xem tất cả lỗi thường gặp</a><p class="note">Thông tin do cộng đồng chủ xe chia sẻ, chỉ để tham khảo, không phải chính hãng VinFast.</p></section>`;
+  return `<section class="eask"><h2>${ico("wrench")} Chủ xe cũng từng gặp</h2>${scored.map(x => errCard(x.e)).join("")}<a class="btn ghost" href="#/errors">Xem tất cả lỗi thường gặp</a><p class="note">Thông tin do cộng đồng chủ xe chia sẻ, chỉ để tham khảo, không phải chính hãng VinFast.</p></section>`;
 }

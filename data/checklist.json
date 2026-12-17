@@ -1,6 +1,6 @@
 {
  "sections": [
-  {"id": "nhan", "ic": "🔍", "t": "Tại đại lý: ngoại thất, đồ bàn giao, giấy tờ", "src": "cd", "dl": true,
+  {"id": "nhan", "ic": "search", "t": "Tại đại lý: ngoại thất, đồ bàn giao, giấy tờ", "src": "cd", "dl": true,
    "d": "Tổng hợp từ các lỗi chủ xe VF 8 All New đã gặp. Có lỗi thì chụp ảnh, yêu cầu xử lý hoặc đổi trước khi ký nhận.",
    "items": [
     {"id": "vo", "t": "Đi một vòng xem thân vỏ, ra chỗ có nắng", "d": "Trầy xước, vết dặm vá hoặc trét matit, các góc cạnh. Xe màu đen, đỏ có người gặp vết đánh bóng máy từ nhà máy, ra nắng mới thấy quầng. Xe bị hẹn lùi ngày giao thì càng xem kỹ.", "errk": ["vết đánh bóng bằng máy"]},
@@ -14,7 +14,7 @@
     {"id": "hdsd", "t": "Hướng dẫn sử dụng bản in", "d": "Theo HDSD, bản in được để trong hộc đồ phía ghế phụ khi giao xe.", "src": [3]},
     {"id": "giay-to", "t": "Giấy tờ", "d": "Giấy tờ xe, bảo hiểm bắt buộc. Bảo hiểm thân vỏ hiện là bản điện tử, đăng kiểm làm online."}
    ]},
-  {"id": "thu", "ic": "🧪", "t": "Tại đại lý: bật xe, thử từng chức năng", "src": "cd", "dl": true,
+  {"id": "thu", "ic": "test", "t": "Tại đại lý: bật xe, thử từng chức năng", "src": "cd", "dl": true,
    "d": "Những lỗi này nhiều chủ xe chỉ phát hiện sau khi đã ký nhận. Thử ngay tại đại lý thì xử lý dễ hơn nhiều.",
    "items": [
     {"id": "canh-bao", "t": "Màn hình không báo lỗi", "d": "Bật xe, xem màn hình sau vô lăng có báo lỗi túi khí, lỗi ADAS hay cảnh báo phương tiện cắt ngang không. Xe còn để chế độ nhà máy thì yêu cầu xưởng tắt trước khi nhận.", "errk": ["Báo lỗi túi khí sau 'ảo'", "vẫn để chế độ nhà máy", "Cảnh báo va chạm phía đuôi"]},
@@ -29,7 +29,7 @@
     {"id": "cop-sac", "t": "Thử cốp điện và nắp cổng sạc", "d": "Mở, đóng cốp bằng nút trên cốp và trên chìa khóa. Mở nắp cổng sạc, đèn cổng sạc không được báo đỏ. Nếu đại lý có trụ sạc, cắm thử.", "errk": ["Nút mở cốp trên chìa khóa", "Xe báo lỗi cổng sạc"]},
     {"id": "lai-thu", "t": "Lái thử một đoạn ngắn", "d": "Đi thẳng xem vô lăng có lệch không. Đánh lái hết hai bên, tăng tốc, qua gờ: nghe có tiếng cọt kẹt hay tiếng kêu lạ không.", "errk": ["Vô lăng bị lệch sang phải", "Tiếng cọt kẹt mỗi khi đạp ga", "Đánh lái khi xe đứng yên"]}
    ]},
-  {"id": "cai-dat", "ic": "⚙️", "t": "Cài đặt ngay lần đầu lên xe", "src": "hdsd",
+  {"id": "cai-dat", "ic": "settings", "t": "Cài đặt ngay lần đầu lên xe", "src": "hdsd",
    "d": "Theo Hướng dẫn sử dụng. Làm khi xe đang đỗ (số P). Dưới mỗi mục có lỗi chủ xe hay gặp khi làm bước đó.",
    "items": [
     {"id": "ho-so", "t": "Tạo hồ sơ người lái", "d": "Chỉ tạo hoặc đổi hồ sơ được khi xe ở số P. Xe có tối đa 11 hồ sơ. Cài đặt ghế, gương, ADAS được lưu theo hồ sơ.", "src": [410], "link": "chunk", "errk": ["Không liên kết được chìa khóa với hồ sơ", "Nhớ vị trí ghế lúc được lúc không"]},
@@ -42,7 +42,7 @@
     {"id": "app", "t": "Cài ứng dụng VinFast và liên kết xe", "d": "Đăng ký tài khoản bằng đúng email đã dùng tạo VinFast ID với đại lý để app tự liên kết với xe. Không tự liên kết thì liên hệ đại lý.", "src": [546, 550], "link": "#/topic/app", "errk": ["VF Connect không kích hoạt"]},
     {"id": "tong-dai", "t": "Lưu số tổng đài VinFast", "d": "Chăm sóc khách hàng 1900 23 23 89, làm việc 24 giờ mỗi ngày.", "src": [887], "link": "#/topic/lien-he"}
    ]},
-  {"id": "tuan-dau", "ic": "📅", "t": "Tuần đầu sử dụng", "src": "cd",
+  {"id": "tuan-dau", "ic": "calendar", "t": "Tuần đầu sử dụng", "src": "cd",
    "d": "Những điều chủ xe trong nhóm ước mình biết sớm hơn.",
    "items": [
     {"id": "ket-noi", "t": "Kiểm tra VF Connect và eSIM có sóng", "d": "Đăng ký gói xong mà xe vẫn báo đang kích hoạt, hoặc eSIM không có tín hiệu: gọi tổng đài báo lỗi liên kết, nói rõ đã thử những gì.", "errk": ["VF Connect không kích hoạt", "eSIM trên xe báo không tín hiệu"]},
@@ -56,7 +56,7 @@
     {"id": "rua-xe", "t": "Rửa xe: xem lại các mảng sơn đen bóng", "d": "Có xe bị bong, tróc sơn đen bóng sau khi rửa, có xe bị ở đuôi. Chụp ảnh trước khi rửa và kiểm tra ngay tại tiệm.", "errk": ["Lớp sơn đen bóng bị bong"]},
     {"id": "tham-ghe", "t": "Thảm lót sàn mua thêm không chặn ray ghế", "d": "Có xe ghế lái chỉ tiến được nửa hành trình do thảm chặn thanh trượt.", "errk": ["Ghế lái chỉnh tiến về phía trước"]}
    ]},
-  {"id": "moi-chuyen", "ic": "🚗", "t": "Trước mỗi chuyến đi", "src": "hdsd", "repeat": true,
+  {"id": "moi-chuyen", "ic": "car", "t": "Trước mỗi chuyến đi", "src": "hdsd", "repeat": true,
    "d": "Theo Hướng dẫn sử dụng. Bấm \"Làm lại\" để bỏ đánh dấu cho chuyến sau.",
    "items": [
     {"id": "dong", "t": "Cửa, nắp ca-pô, cốp đã đóng chắc", "d": "Đảm bảo các cửa đã đóng và khóa, nắp ca-pô đóng hoàn toàn trước khi lái.", "src": [49, 59]},

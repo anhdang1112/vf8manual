@@ -3,9 +3,9 @@
    Dữ liệu data/guides.json do tools/build_guides.py tạo từ nguyên văn HDSD; hình lưu sẵn để dùng khi mất mạng.
    Đổi bước chỉ replaceState: nút Back của điện thoại thoát hẳn, tải lại trang vẫn ở đúng bước. */
 let GUIDES = [];
-const GG = [["sac", "🔌", "Sạc xe"], ["lop", "⭕", "Thủng lốp"], ["dien", "⚡", "Hết điện 12V"], ["keo", "🛻", "Kéo xe"]];
+const GG = [["sac", "plug", "Sạc xe"], ["lop", "tire", "Thủng lốp"], ["dien", "bolt", "Hết điện 12V"], ["keo", "tow", "Kéo xe"]];
 const guideById = id => GUIDES.find(g => g.id === id);
-const guideRow = g => `<a href="#/guide/${g.id}"><span class="ric">${g.ic}</span><span class="rtx"><b>${esc(g.t)}</b><small>${g.steps.length} bước${g.d ? " · " + esc(g.d) : ""}</small></span><span class="gch">›</span></a>`;
+const guideRow = g => `<a href="#/guide/${g.id}"><span class="ric">${ico(g.ic)}</span><span class="rtx"><b>${esc(g.t)}</b><small>${g.steps.length} bước${g.d ? " · " + esc(g.d) : ""}</small></span><span class="gch">›</span></a>`;
 
 function guideListView(only) {
   const gs = GG.filter(x => !only || x[0] === only);
@@ -13,7 +13,7 @@ function guideListView(only) {
     <h1 class="ph">${only && gs[0] ? esc(gs[0][2]) : "Làm theo từng bước"}</h1>
     <p class="asd">Mỗi màn hình một bước, kèm hình và cảnh báo. Nội dung nguyên văn Hướng dẫn sử dụng VinFast.</p>
     ${only && only !== "sac" ? callBtn() : ""}
-    ${gs.map(([k, ic, t]) => `<section class="tg">${only ? "" : `<h2>${ic} ${t}</h2>`}<div class="rows">${GUIDES.filter(g => g.g === k).map(guideRow).join("")}</div></section>`).join("")}
+    ${gs.map(([k, ic, t]) => `<section class="tg">${only ? "" : `<h2>${ico(ic)} ${t}</h2>`}<div class="rows">${GUIDES.filter(g => g.g === k).map(guideRow).join("")}</div></section>`).join("")}
     ${only ? `<div class="actions"><a class="btn ghost" href="#/guide">Xem mọi hướng dẫn từng bước</a></div>` : ""}`;
   window.scrollTo(0, 0);
 }
@@ -66,9 +66,9 @@ function guideView(id, n) {
       ${g.end.map(t => `<p class="gtext">${t}</p>`).join("")}
       ${gBoxes(g.post)}
       ${callBtn()}
-      ${(g.see || []).length || g.errg ? `<h2>Xem thêm</h2><div class="rows">${(g.see || []).map(guideById).filter(Boolean).map(guideRow).join("")}${g.errg ? `<a href="#/errors/${encodeURIComponent(g.errg)}"><span class="ric">🛠️</span><span class="rtx"><b>Lỗi chủ xe đã gặp</b><small>${esc(g.errg)}</small></span><span class="gch">›</span></a>` : ""}</div>` : ""}
+      ${(g.see || []).length || g.errg ? `<h2>Xem thêm</h2><div class="rows">${(g.see || []).map(guideById).filter(Boolean).map(guideRow).join("")}${g.errg ? `<a href="#/errors/${encodeURIComponent(g.errg)}"><span class="ric">${ico("wrench")}</span><span class="rtx"><b>Lỗi chủ xe đã gặp</b><small>${esc(g.errg)}</small></span><span class="gch">›</span></a>` : ""}</div>` : ""}
       <div class="actions"><a class="btn ghost" href="#/section/${c.lv2}/${c.id}">Xem nguyên văn HDSD</a></div>`;
-  app.innerHTML = `<div class="ghd"><button class="shx" id="gx" aria-label="Thoát hướng dẫn">✕</button><div><b>${esc(g.t)}</b><small aria-live="polite">${n === 0 ? `${N} bước` : n <= N ? `Bước ${n}/${N}` : "Hoàn tất"}</small></div><a class="gcall" href="tel:${HOTLINE.tel}" aria-label="Gọi VinFast ${HOTLINE.show}">Gọi VinFast</a></div>
+  app.innerHTML = `<div class="ghd"><button class="shx" id="gx" aria-label="Thoát hướng dẫn">${ico("close")}</button><div><b>${esc(g.t)}</b><small aria-live="polite">${n === 0 ? `${N} bước` : n <= N ? `Bước ${n}/${N}` : "Hoàn tất"}</small></div><a class="gcall" href="tel:${HOTLINE.tel}" aria-label="Gọi VinFast ${HOTLINE.show}">Gọi VinFast</a></div>
     <div class="gpg" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${Math.min(n, N)}"><i style="width:${Math.min(n, N) / N * 100}%"></i></div>
     <div class="gbody">${body}</div>
     <div class="gft"><button id="gp"${n === 0 ? " hidden" : ""}>Trước</button><button id="gn" class="pri">${n === 0 ? "Bắt đầu" : n < N ? "Tiếp theo" : n === N ? "Xong" : "Đóng"}</button></div>`;
@@ -97,5 +97,5 @@ function guideHint(q) {
   const nq = " " + words(q).join(" ") + " ";
   const hit = GQ.find(([r]) => r.test(nq));
   const gs = hit ? hit[1].map(guideById).filter(Boolean) : [];
-  return gs.length ? `<div class="ahint">${gs.map(g => `<a href="#/guide/${g.id}"><span>${g.ic}</span><span><b>Làm theo từng bước: ${esc(g.t)}</b><small>${g.steps.length} bước${g.d ? " · " + esc(g.d) : ""}</small></span><span class="gch">›</span></a>`).join("")}</div>` : "";
+  return gs.length ? `<div class="ahint">${gs.map(g => `<a href="#/guide/${g.id}"><span>${ico(g.ic)}</span><span><b>Làm theo từng bước: ${esc(g.t)}</b><small>${g.steps.length} bước${g.d ? " · " + esc(g.d) : ""}</small></span><span class="gch">›</span></a>`).join("")}</div>` : "";
 }
