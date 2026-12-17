@@ -230,6 +230,7 @@ function homeView() {
   const resume = resumeCard();
   const rows = [
     ["🚀", "Mới lái xe? Bắt đầu từ đây", "8 việc cần biết trước lần lái đầu", "#/start"],
+    ["👣", "Làm theo từng bước", "Sạc, vá lốp, kích bình, kéo xe", "#/guide"],
     ["📋", "Checklist khi nhận xe", "Kiểm tại đại lý, cài đặt, tuần đầu", "#/checklist"],
     ["🧠", "Hiểu ADAS cho người mới", `${ADAS.cards.length} hệ thống hỗ trợ lái`, "#/adas"],
     ["🛠️", "Lỗi thường gặp", `${ERRS.length} lỗi chủ xe đã báo và cách xử lý`, "#/errors"]
@@ -274,7 +275,7 @@ function topicView(id) {
   const chunks = topicChunks(t);
   app.innerHTML = `<a class="back" href="#/group/${gi}">‹ ${esc(g.name)}</a>
     <header class="thead g${gi}"><span class="tic">${t.ic}</span><div class="tht"><h1>${esc(t.t)}</h1><p>${esc(g.name)}</p></div><button class="fav" data-fav="${t.id}" aria-label="Lưu yêu thích" aria-pressed="false">☆</button></header>
-    ${CALL_TOPICS.has(id) ? callBtn() : ""}
+    ${CALL_TOPICS.has(id) ? callBtn() : ""}${guideLinks(id)}
     ${chunks.length ? renderGroups(chunks) : `<p class="empty">Không tìm thấy nội dung. Hãy mở bản gốc.</p>`}
     <div class="actions"><a class="btn ghost" target="_blank" rel="noopener" href="${chunks[0] ? officialUrl(chunks[0]) : OFFICIAL}">Mở bản gốc của VinFast ↗</a></div>`;
   topicDecorate(t);
@@ -299,7 +300,7 @@ function askView(q) {
   hits.forEach(h => { if (!seen.has(h.c.u) && top.length < 3) { seen.add(h.c.u); top.push(h); } });
   app.innerHTML = `<a class="back" href="#/">‹ Trang chủ</a>
     <form class="ask solo" id="askf"><input id="q" type="search" value="${esc(q)}" aria-label="Câu hỏi" enterkeyhint="search"><button type="submit">Hỏi</button></form>
-    ${lightHint(q)}${adasHint(q)}
+    ${guideHint(q)}${lightHint(q)}${adasHint(q)}
     ${none ? `<p class="empty">Không tìm thấy mục nào trong Hướng dẫn sử dụng khớp với câu hỏi này.<br>Thử diễn đạt khác, hoặc chọn một chức năng ở <a href="#/">trang chủ</a>.</p>` : `
     ${weak ? `<p class="notice">Chưa chắc chắn: đây là các mục <b>gần nhất</b> trong Hướng dẫn sử dụng, hãy đọc kỹ xem có đúng ý không.</p>` : ""}
     ${top.map((h, i) => `<article class="card ans${i === 0 && !weak ? " best" : ""}${weak ? " low" : ""}">
@@ -319,10 +320,12 @@ function askView(q) {
 
 function route() {
   if (!CHUNKS.length) return;
+  guideExit();
   const [, kind, a, b] = location.hash.split("/");
   if (kind === "topic") topicView(a);
   else if (kind === "errors") errorsView(decodeURIComponent(a || ""));
   else if (kind === "help") helpView();
+  else if (kind === "guide" && GUIDES.length) a && !a.startsWith("nhom-") ? guideView(a, +b || 0) : guideListView(a ? a.slice(5) : "");
   else if (kind === "lights" && LIGHTS.length) lightsView();
   else if (kind === "checklist") checklistView();
   else if (kind === "adas") a ? adasCardView(a) : adasView();
@@ -345,6 +348,7 @@ async function init() {
     ERRS = await (await fetch("data/errors.json")).json().catch(() => []);
     ADAS = await (await fetch("data/adas.json")).json().catch(() => ADAS);
     CKL = await (await fetch("data/checklist.json")).json().catch(() => CKL);
+    GUIDES = await (await fetch("data/guides.json")).json().catch(() => []);
     LIGHTS = await (await fetch("data/lights.json")).json().catch(() => []);
   } catch (e) {
     app.innerHTML = `<p class="empty">Không tải được dữ liệu hướng dẫn. Kiểm tra kết nối rồi tải lại trang.</p>`;
@@ -360,7 +364,7 @@ async function init() {
   offlineHint();
 }
 init();
-const APP_VERSION = "v17 · 17/12/2026";
+const APP_VERSION = "v18 · 17/12/2026";
 $(".foot").insertAdjacentHTML("beforeend", `<span class="ver">Phiên bản app: ${APP_VERSION}</span>`);
 if ("serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;

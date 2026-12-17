@@ -1,0 +1,1025 @@
+[
+{
+"id": "sac",
+"g": "sac",
+"ic": "🔌",
+"t": "Sạc xe",
+"topic": "sac",
+"src": 707,
+"steps": [
+{
+"h": "Dừng xe hoàn toàn, chuyển xe về Đỗ xe (P)."
+},
+{
+"h": "Kiểm tra xem thiết bị sạc có tương thích với xe hay không."
+},
+{
+"h": "Đỗ xe đúng vị trí tại trụ sạc, đảm bảo cáp sạc không bị kéo căng, xoắn rối hoặc vắt ngang lối đi, tránh nguy cơ bị giẫm đạp."
+},
+{
+"h": "Cắm bộ sạc di động vào ổ cắm nguồn điện. (Với bộ sạc di động)."
+},
+{
+"h": "Mở nắp cổng sạc.",
+"img": "img/item4961_14332.webp"
+},
+{
+"h": "Cắm hoàn toàn tay cầm sạc vào cổng sạc, đảm bảo tay cầm được kết nối đúng cách.",
+"img": "img/item4933_14234.webp",
+"w": [
+[
+"Warning",
+"Đảm bảo không có nước, bụi, chất bẩn hoặc mảnh vụn trong đầu nối và phích cắm của tay cầm sạc. Kết nối khi có nước, bụi, chất bẩn hoặc mảnh vụn trong tay cầm sạc và phích cắm có thể gây cháy hoặc điện giật."
+]
+]
+},
+{
+"h": "Bắt đầu quá trình sạc tại thiết bị sạc."
+},
+{
+"h": "Tay cầm sạc sẽ tự động được khóa trong cổng sạc trong quá trình sạc."
+},
+{
+"h": "Quan sát trạng thái sạc trên Màn hình thông tin giải trí của xe và trên thiết bị sạc.",
+"w": [
+[
+"Warning",
+"Dừng sạc ngay lập tức nếu phát hiện các dấu hiệu bất thường như mùi hoặc khói."
+]
+]
+},
+{
+"h": "Để dừng sạc, mở khóa xe (nếu đang khóa) và làm theo hướng dẫn trên thiết bị sạc và trên Màn hình thông tin giải trí của xe."
+},
+{
+"h": "Chốt khóa trong cổng sạc sẽ tự động nhả sau khi quá trình sạc đã dừng. Việc này có thể mất một khoảng thời gian sau khi yêu cầu dừng sạc được thực hiện.",
+"w": [
+[
+"Warning",
+"Trong quá trình sạc, xe sẽ tự động khóa tay cầm sạc. Không dùng lực quá mạnh để kéo tay cầm sạc đang bị khóa ra, vì điều này có thể gây thương tích nghiêm trọng, tử vong hoặc hư hỏng xe."
+]
+]
+},
+{
+"h": "Rút tay cầm sạc ra khỏi cổng sạc và đưa tay cầm trở lại thiết bị sạc.",
+"w": [
+[
+"Warning",
+"Cầm tay cầm sạc chứ không cầm cáp khi kết nối hoặc tháo tay cầm sạc. Việc kéo trực tiếp cáp (mà không dùng tay cầm) có thể khiến dây điện bên trong bị đứt, nứt hoặc ngắt kết nối. Việc này có thể gây điện giật hoặc cháy."
+]
+]
+},
+{
+"h": "Đóng nắp cổng sạc.",
+"img": "img/item4961_14471.webp"
+}
+],
+"intro": [],
+"pre": [
+[
+"Warning",
+"Tiếp xúc với nguồn điện điện áp cao có thể dẫn đến thương tích nghiêm trọng hoặc tử vong."
+],
+[
+"Warning",
+"Không chạm vào các tiếp điểm trên thiết bị sạc hoặc trong cổng sạc của xe."
+],
+[
+"Warning",
+"Không được sử dụng thiết bị sạc bị hư hỏng, lỗi hoặc đã được sửa đổi."
+],
+[
+"Warning",
+"Không được sử dụng dây nối dài, bộ chuyển đổi hoặc ổ cắm kéo dài với thiết bị sạc."
+],
+[
+"Warning",
+"Bảo vệ ổ cắm sạc và các tiếp điểm khỏi nước, hơi ẩm và các chất lỏng khác."
+],
+[
+"Warning",
+"Bộ sạc có thể tạo ra sóng điện từ ảnh hưởng đến thiết bị y tế như máy tạo nhịp tim cấy ghép."
+],
+[
+"Warning",
+"Luôn xác nhận với đội ngũ y tế và nhà sản xuất xem việc sạc xe điện có ảnh hưởng đến hoạt động của thiết bị y tế như máy tạo nhịp tim hay không."
+],
+[
+"Warning",
+"Không được có nước hoặc bụi trong đầu nối tay cầm sạc và phích cắm. Trước khi kết nối với bộ sạc và đầu vào sạc, phải luôn đảm bảo chúng sạch sẽ. Không thực hiện các hướng dẫn trên có thể gây điện giật khi kết nối tay cầm sạc hoặc thậm chí dẫn đến cháy nổ."
+],
+[
+"Warning",
+"Cẩn thận không chạm hoặc đưa bất kỳ vật gì vào các lỗ ổ cắm sạc, lỗ cổng sạc và lỗ tay cầm sạc khi kết nối tay cầm sạc với cổng sạc trên xe."
+],
+[
+"Warning",
+"Dừng sạc ngay lập tức nếu phát hiện các dấu hiệu bất thường như mùi hoặc khói."
+],
+[
+"Warning",
+"Nếu ống bọc ngoài của cáp sạc bị hư hỏng, hãy thay cáp sạc ngay lập tức để tránh điện giật."
+]
+],
+"end": [],
+"post": [
+[
+"Note",
+"Khi xe được sạc đầy đến 100% hoặc đạt đến cài đặt mục tiêu sạc, hệ thống sẽ tự động dừng sạc."
+]
+],
+"errg": "Pin / Sạc",
+"see": [
+"khong-vao",
+"rut-sac"
+]
+},
+{
+"id": "sac-di-dong",
+"g": "sac",
+"ic": "🏠",
+"t": "Dùng bộ sạc di động",
+"topic": "sac",
+"src": 701,
+"steps": [
+{
+"h": "Đỗ xe đúng cách ở vị trí thuận tiện cho việc sạc."
+},
+{
+"h": "Cắm bộ sạc di động vào ổ cắm nguồn điện."
+},
+{
+"h": "Mở nắp cổng sạc.",
+"img": "img/item4961_14332.webp"
+},
+{
+"h": "Tháo nắp bịt kín của cổng sạc <img class=\"gi\" src=\"img/g/item4933_14243.webp\" alt=\"\"> và cắm bộ sạc di động <img class=\"gi\" src=\"img/g/item4933_14248.webp\" alt=\"\"> đúng cách vào cổng sạc.",
+"img": "img/item4933_14234.webp"
+},
+{
+"h": "Xe sẽ bắt đầu sạc và thông tin sạc sẽ được hiển thị trên màn hình thông tin giải trí."
+},
+{
+"h": "Nếu cần dừng sạc giữa chừng, bạn có thể mở khóa bộ sạc di động bằng cách nhấn biểu tượng “Dừng sạc” trên màn hình thông tin giải trí. Rút bộ sạc di động ra khỏi cổng sạc, lắp nắp bịt kín của cổng sạc và đóng nắp cổng sạc."
+},
+{
+"h": "Rút bộ sạc di động khỏi ổ cắm điện và cất giữ đúng cách."
+}
+],
+"intro": [],
+"pre": [
+[
+"Warning",
+"Không sử dụng ổ cắm điện bị mòn hoặc hư hỏng đáng kể."
+],
+[
+"Warning",
+"Khi sạc, không rút cáp sạc khỏi ổ cắm điện."
+],
+[
+"Warning",
+"Vui lòng sạc trong môi trường tương đối an toàn, tránh mưa, ngập nước và tránh xa nguồn lửa."
+],
+[
+"Warning",
+"Không cho trẻ em tham gia thao tác sạc."
+],
+[
+"Warning",
+"Sau khi sạc, không ngắt kết nối thiết bị kết nối sạc khi tay ướt hoặc đang đứng dưới nước trên mặt đất."
+]
+],
+"end": [],
+"post": [
+[
+"Note",
+"Nếu súng sạc không thể mở khóa sau khi nhấn nút “Dừng sạc”, bạn có thể mở khóa bộ sạc di động bằng mở khóa khẩn cấp. Xem &gt; Hướng dẫn sạc &gt; Hướng dẫn sạc."
+],
+[
+"Note",
+"Bộ sạc di động sẽ không hoạt động nếu không có kết nối nối đất. Ổ cắm tường cần có chân nối đất để kết nối với bộ sạc di động. Điều này là cần thiết để nối đất an toàn cho hệ thống sạc và tránh đoản mạch."
+],
+[
+"Note",
+"Đối với tất cả mô tả về đèn báo, hãy tham khảo nhãn ở mặt sau bộ sạc di động hoặc Hướng dẫn sử dụng đi kèm bộ sạc di động."
+]
+],
+"d": "Nếu xe được trang bị",
+"errg": "Pin / Sạc",
+"see": [
+"khong-vao",
+"rut-sac"
+]
+},
+{
+"id": "khong-vao",
+"g": "sac",
+"ic": "🚫",
+"t": "Cắm sạc nhưng xe không sạc",
+"topic": "sac",
+"src": 716,
+"steps": [
+{
+"h": "Rút tay cầm sạc ra khỏi cổng sạc",
+"img": "img/item4933_14234.webp"
+},
+{
+"h": "Đóng nắp cổng sạc",
+"img": "img/item4961_14471.webp"
+},
+{
+"h": "Đảm bảo xe đã tắt"
+},
+{
+"h": "Khóa xe"
+},
+{
+"h": "Chờ 5 phút để xe vào chế độ Ngủ"
+},
+{
+"h": "Mở khóa xe"
+},
+{
+"h": "Mở nắp cổng sạc",
+"img": "img/item4961_14332.webp"
+},
+{
+"h": "Kết nối lại tay cầm sạc",
+"img": "img/item4933_14234.webp"
+},
+{
+"h": "Kiểm tra Trạng thái sạc"
+}
+],
+"intro": [
+"Nếu xảy ra lỗi xác thực, một thông báo sẽ hiển thị trên Màn hình thông tin giải trí. Việc ngắt kết nối và kết nối lại tay cầm sạc hoặc sử dụng bộ sạc khác có thể khắc phục sự cố xác thực. Làm theo tất cả thông báo hiển thị trên Màn hình thông tin giải trí.",
+"Nếu quá trình sạc không bắt đầu sau khi tay cầm sạc được kết nối với xe, vui lòng thử chuyển sang trạm sạc khác; nếu sự cố vẫn tiếp diễn, hãy thực hiện quy trình dưới đây:"
+],
+"pre": [],
+"end": [
+"Nếu sự cố vẫn tiếp diễn, hãy liên hệ Trung tâm Dịch vụ VinFast gần nhất."
+],
+"post": [],
+"errg": "Pin / Sạc",
+"see": [
+"rut-sac"
+]
+},
+{
+"id": "rut-sac",
+"g": "sac",
+"ic": "🔓",
+"t": "Tay cầm sạc không nhả ra",
+"topic": "sac",
+"src": 714,
+"steps": [
+{
+"h": "Đảm bảo xe đã dừng sạc bằng cách kiểm tra màn hình sạc trên Màn hình thông tin giải trí."
+},
+{
+"h": "Ngắt nguồn điện (đối với trạm sạc, bạn có thể sử dụng nút dừng khẩn cấp nếu có)."
+},
+{
+"h": "TẮT xe và lấy chìa khóa ra khỏi xe."
+},
+{
+"h": "Mở khoang phía trước.",
+"more": {
+"t": "Để mở nắp ca-pô",
+"li": [
+"Kéo lẫy mở nắp ca-pô dưới bảng điều khiển <img class=\"gi\" src=\"img/g/item839_7817.webp\" alt=\"\"> phía người lái hai lần để nhả chốt nắp ca-pô.",
+"Đứng trước xe và nâng nắp ca-pô lên vị trí mở hoàn toàn.",
+"Tháo thanh chống <img class=\"gi\" src=\"img/g/item839_7824.webp\" alt=\"\"> từ ngàm giữ và cắm vào lỗ cố định trên nắp ca-pô, đảm bảo thanh chống được đặt chắc chắn và đúng vị trí."
+],
+"img": [
+"img/item839_7801.webp",
+"img/item839_7808.webp"
+]
+}
+},
+{
+"h": "Xác định vị trí cáp nhả cổng sạc <img class=\"gi\" src=\"img/g/item4961_14455.webp\" alt=\"\"> bằng cách tháo tấm che.",
+"img": "img/item4961_14447.webp"
+},
+{
+"h": "Sử dụng dụng cụ (ví dụ: tua vít, móc, kìm) để kéo cáp nhả cổng sạc nhằm nhả chốt khóa tay cầm sạc.",
+"img": "img/item4961_14447.webp",
+"w": [
+[
+"Warning",
+"Để đảm bảo an toàn khi ngắt kết nối sạc. Không kéo ngay cáp nhả khẩn cấp khi trạm sạc vẫn còn cấp điện - điều này có thể gây điện giật hoặc hồ quang/cháy. Trong các trường hợp như vậy, khuyến nghị trước tiên nhấn nút dừng khẩn cấp trên trạm sạc trước khi cố nhả tay cầm sạc."
+]
+]
+},
+{
+"h": "Rút tay cầm sạc ra khỏi cổng sạc."
+}
+],
+"intro": [
+"Tay cầm sạc được tự động khóa trong cổng sạc bằng chốt khóa để ngăn ngắt kết nối ngoài ý muốn hoặc trái phép. Nếu phương pháp thông thường để nhả tay cầm sạc khỏi cổng sạc (sử dụng nút Dừng sạc) không hoạt động, hãy cẩn thận làm theo các bước chi tiết dưới đây:"
+],
+"pre": [
+[
+"Warning",
+"Để đảm bảo an toàn khi ngắt kết nối sạc. Không kéo ngay cáp nhả khẩn cấp khi trạm sạc vẫn còn cấp điện - điều này có thể gây điện giật hoặc hồ quang/cháy. Trong các trường hợp như vậy, khuyến nghị trước tiên nhấn nút dừng khẩn cấp trên trạm sạc trước khi cố nhả tay cầm sạc."
+]
+],
+"end": [],
+"post": [
+[
+"Note",
+"Sử dụng dụng cụ phù hợp để kéo cáp nhả."
+]
+],
+"errg": "Pin / Sạc"
+},
+{
+"id": "va-lop",
+"g": "lop",
+"ic": "🧴",
+"t": "Vá lốp bằng bình dung dịch",
+"topic": "cuu-ho",
+"src": 871,
+"steps": [
+{
+"h": "Đỗ xe tại vị trí an toàn, không ảnh hưởng đến giao thông và có đủ điều kiện để thực hiện công việc một cách an toàn. Chuyển xe về vị trí P (Đỗ) và tắt nguồn xe.",
+"p": "Trước khi thực hiện"
+},
+{
+"h": "Bật đèn cảnh báo nguy hiểm và đặt biển cảnh báo (nếu được trang bị) ở khoảng cách phù hợp phía trước và phía sau xe.",
+"p": "Trước khi thực hiện"
+},
+{
+"h": "Nếu cần tháo vật gây thủng, xoay vị trí lỗ thủng xuống vị trí 6 giờ.",
+"p": "Thực hiện vá lốp",
+"w": [
+[
+"Note",
+"Sản phẩm này được sử dụng để sửa chữa các vết thủng có đường kính nhỏ hơn 6 mm. Trong phạm vi này, các vật thể gây thủng có thể được lấy ra để sửa chữa. Nếu vết thủng lớn hơn 6 mm, không được lấy vật thể gây thủng ra sau khi đổ đầy keo và lốp vào trong lốp xe."
+]
+]
+},
+{
+"h": "Tháo nắp bảo vệ van lốp.",
+"p": "Thực hiện vá lốp"
+},
+{
+"h": "Kết nối đầu nối của chai dung dịch vá lốp với van lốp và siết chặt.",
+"p": "Thực hiện vá lốp",
+"img": "img/item6058_35438.webp"
+},
+{
+"h": "Xoay van theo chiều kim đồng hồ và lật ngược chai dung dịch.",
+"p": "Thực hiện vá lốp",
+"img": "img/item6058_35438.webp",
+"w": [
+[
+"Warning",
+"Nếu dung dịch tiếp xúc với mắt, hãy rửa ngay bằng nước sạch và đến cơ sở y tế gần nhất."
+]
+]
+},
+{
+"h": "Sau khi dung dịch được bơm hoàn toàn vào lốp, xoay van ngược chiều kim đồng hồ để đóng van và hoàn tất quá trình vá lốp.",
+"p": "Thực hiện vá lốp",
+"img": "img/item6058_35438.webp"
+}
+],
+"intro": [
+"Khi nhiệt độ môi trường từ -40°C đến 0°C, nên làm ấm chai dung dịch lên trên 0°C trước khi sử dụng để tăng hiệu quả bơm dung dịch."
+],
+"pre": [
+[
+"Warning",
+"Không sử dụng dung dịch sửa chữa lốp để sửa chữa bất kỳ hư hỏng nào trên hông lốp."
+],
+[
+"Warning",
+"Để vận hành an toàn, vui lòng đọc nhãn hướng dẫn trên bộ bơm lốp."
+],
+[
+"Warning",
+"Lốp bị hư hỏng hoặc xẹp phải được sửa chữa hoặc thay thế sớm nhất có thể."
+],
+[
+"Warning",
+"Nếu dung dịch tiếp xúc với mắt, hãy rửa ngay bằng nước sạch và đến cơ sở y tế gần nhất."
+],
+[
+"Warning",
+"Không tiếp tục vận hành xe với lốp bị xẹp hoặc hư hỏng chưa được sửa chữa, vì lốp có thể mất áp suất đột ngột, gây mất kiểm soát xe hoặc tai nạn."
+],
+[
+"Warning",
+"Bảo quản bộ vá lốp trong khoảng nhiệt độ từ -40°C đến 85°C và tránh xa nguồn nhiệt hoặc ngọn lửa."
+]
+],
+"end": [
+"Ngay sau khi bơm dung dịch vá lốp, hãy lái xe ít nhất 10 km với tốc độ không vượt quá 80 km/h để dung dịch phân bố đều bên trong lốp. Nếu lốp vẫn hoạt động bình thường sau quãng đường này, có thể tiếp tục vận hành xe ở tốc độ thông thường.",
+"Hãy đưa xe đến cơ sở sửa chữa lốp chuyên nghiệp sớm nhất có thể. Tuy nhiên, tổng quãng đường di chuyển không được vượt quá 500 km trước khi lốp được sửa chữa đúng cách.",
+"Nếu lốp tiếp tục bị mất áp suất hoặc vẫn bị hư hỏng, hãy dừng xe tại vị trí an toàn và liên hệ Trung tâm Dịch vụ VinFast để được hỗ trợ. Đồng thời, đưa xe đến cơ sở sửa chữa lốp chuyên nghiệp sớm nhất có thể.",
+"Nếu lốp bị mất áp suất bất kỳ lúc nào sau khi sử dụng sản phẩm này, hãy dừng xe ngay tại vị trí an toàn và liên hệ Trung tâm Dịch vụ VinFast để được hỗ trợ."
+],
+"post": [
+[
+"Note",
+"Dung dịch sửa chữa lốp chỉ có thể sử dụng cho một lốp bị xẹp tại một thời điểm. Liên hệ Trung tâm Dịch vụ VinFast nếu chất bịt kín đã được sử dụng và cần thay thế."
+],
+[
+"Note",
+"Chất bịt kín có tuổi thọ giới hạn. Có nhãn trên chai cho biết ngày hết hạn. Chất bịt kín cần được thay thế trước khi hết hạn. Liên hệ Trung tâm Dịch vụ VinFast để thay thế."
+],
+[
+"Note",
+"Sản phẩm này được sử dụng để sửa chữa các vết thủng có đường kính nhỏ hơn 6 mm. Trong phạm vi này, các vật thể gây thủng có thể được lấy ra để sửa chữa. Nếu vết thủng lớn hơn 6 mm, không được lấy vật thể gây thủng ra sau khi đổ đầy keo và lốp vào trong lốp xe."
+],
+[
+"Note",
+"Tăng tốc, giảm tốc và vào cua nhẹ nhàng sau khi vá lốp."
+]
+],
+"d": "Nếu xe được trang bị",
+"errg": "Lốp / Mâm",
+"see": [
+"thay-lop"
+]
+},
+{
+"id": "thay-lop",
+"g": "lop",
+"ic": "⭕",
+"t": "Thay lốp dự phòng",
+"topic": "cuu-ho",
+"src": 872,
+"steps": [
+{
+"h": "Đảm bảo xe ở vị trí an toàn, không ảnh hưởng đến giao thông bình thường và có thể thực hiện công việc an toàn. Đưa xe về số Đỗ xe (P) và tắt xe.",
+"p": "Trước khi thay"
+},
+{
+"h": "Bật Đèn cảnh báo nguy hiểm và đặt tam giác cảnh báo (nếu được trang bị) ở khoảng cách thích hợp phía trước và phía sau xe để đảm bảo an toàn.",
+"p": "Trước khi thay"
+},
+{
+"h": "Nâng tấm che sàn Khoang hành lý phía sau <img class=\"gi\" src=\"img/g/item6058_16367.webp\" alt=\"\"> bằng cách kéo dây đai lên.",
+"p": "Lấy lốp dự phòng",
+"img": "img/item6058_16357.webp"
+},
+{
+"h": "Tháo bộ giữ bánh xe <img class=\"gi\" src=\"img/g/item6058_16379.webp\" alt=\"\">.",
+"p": "Lấy lốp dự phòng",
+"img": "img/item6058_16373.webp"
+},
+{
+"h": "Lấy lốp dự phòng <img class=\"gi\" src=\"img/g/item6058_16392.webp\" alt=\"\"> ra khỏi Khoang hành lý phía sau.",
+"p": "Lấy lốp dự phòng",
+"img": "img/item6058_16385.webp"
+},
+{
+"h": "Lấy kích xe, thanh nạy, cờ lê và lốp dự phòng ra khỏi Khoang hành lý phía sau.",
+"p": "Thay lốp"
+},
+{
+"h": "Tháo ốp Ốp lazang (ốp mâm/chụp vành) (nếu có)",
+"p": "Thay lốp"
+},
+{
+"h": "Nới lỏng đai ốc bánh xe: Dùng cờ lê <img class=\"gi\" src=\"img/g/item6058_16420.webp\" alt=\"\"> xoay đai ốc bánh xe sang trái, theo hướng ngược chiều kim đồng hồ, cho đến khi có thể xoay bằng tay. Không tháo hoàn toàn đai ốc bánh xe ở giai đoạn này.",
+"p": "Thay lốp",
+"img": "img/item6058_16410.webp"
+},
+{
+"h": "Quan sát mặt dưới xe và xác định điểm nâng xe gần bánh xe cần thay thế nhất.",
+"p": "Thay lốp",
+"img": "img/item6058_16426.webp",
+"w": [
+[
+"Warning",
+"Chỉ đặt kích xe tại các điểm nâng được chỉ định trên xe. Không tuân thủ có thể khiến kích xe trượt và gây thương tích nghiêm trọng."
+]
+]
+},
+{
+"h": "Nối thanh nạy <img class=\"gi\" src=\"img/g/item6058_16444.webp\" alt=\"\"> với kích xe <img class=\"gi\" src=\"img/g/item6058_16450.webp\" alt=\"\">, sau đó nối cờ lê <img class=\"gi\" src=\"img/g/item6058_16457.webp\" alt=\"\"> với thanh nạy <img class=\"gi\" src=\"img/g/item6058_16462.webp\" alt=\"\">. Giữ thanh nạy và xoay cờ lê theo chiều kim đồng hồ để nâng xe cho đến khi lốp rời khỏi mặt đường.",
+"p": "Thay lốp",
+"img": "img/item6058_16437.webp",
+"w": [
+[
+"Warning",
+"Không nâng xe bằng kích khi tất cả hành khách chưa rời khỏi xe an toàn."
+],
+[
+"Warning",
+"Luôn nâng xe bằng kích trên bề mặt chắc chắn, bằng phẳng và đảm bảo kích xe ổn định."
+]
+]
+},
+{
+"h": "Tháo đai ốc bánh xe: Tháo hoàn toàn tất cả đai ốc bánh xe, sau đó tháo cụm bánh xe và lốp.",
+"p": "Thay lốp",
+"w": [
+[
+"Warning",
+"Không làm việc dưới xe đang được nâng."
+],
+[
+"Warning",
+"Không chạm vào đĩa phanh hoặc khu vực xung quanh phanh vì chúng có thể rất nóng."
+]
+]
+},
+{
+"h": "Lau sạch bụi bẩn trên bề mặt lắp bánh xe và moay-ơ phanh bằng khăn sạch.",
+"p": "Thay lốp",
+"w": [
+[
+"Warning",
+"Không chạm vào đĩa phanh hoặc khu vực xung quanh phanh vì chúng có thể rất nóng."
+]
+]
+},
+{
+"h": "Lắp lốp dự phòng và đảm bảo các lỗ trên lốp dự phòng thẳng hàng với các lỗ trên moay-ơ.",
+"p": "Thay lốp"
+},
+{
+"h": "Lắp tạm đai ốc bánh xe. Lắp tất cả năm đai ốc bánh xe và siết bằng tay cho đến khi khít. Điều này sẽ ngăn lốp rơi ra. Loại bỏ bụi bẩn và vật lạ khỏi moay-ơ bánh xe.",
+"p": "Thay lốp"
+},
+{
+"h": "Giữ thanh nạy <img class=\"gi\" src=\"img/g/item6058_16473.webp\" alt=\"\"> và xoay cờ lê <img class=\"gi\" src=\"img/g/item6058_16479.webp\" alt=\"\"> theo hướng ngược chiều kim đồng hồ để hạ xe xuống mặt đất.",
+"p": "Thay lốp",
+"img": "img/item6058_16467.webp"
+},
+{
+"h": "Siết chặt đai ốc bánh xe. Dùng cờ lê xoay đai ốc bánh xe sang phải, theo chiều kim đồng hồ, theo thứ tự được chỉ ra trong hình minh họa ở trên. Kiểm tra lại từng đai ốc bánh xe. Mô-men siết: 115±8.05 Nm.",
+"p": "Thay lốp",
+"img": "img/item6058_16484.webp"
+},
+{
+"h": "Kiểm tra áp suất lốp. Nếu áp suất lốp quá cao hoặc quá thấp, hãy lái chậm đến trạm dịch vụ gần nhất và điều chỉnh về áp suất khuyến nghị. Đảm bảo lắp lại nắp van sau khi kiểm tra áp suất lốp để tránh rò rỉ khí.",
+"p": "Thay lốp"
+},
+{
+"h": "Đặt kích xe và các dụng cụ khác vào vị trí quy định trong Khoang hành lý phía sau.",
+"p": "Thay lốp"
+}
+],
+"intro": [],
+"pre": [
+[
+"Warning",
+"Không vượt quá tải trọng tối đa cho phép của xe khi sử dụng lốp dự phòng."
+],
+[
+"Warning",
+"Không sử dụng lốp dự phòng nhỏ gọn trong thời gian dài. Thay thế hoặc sửa chữa lốp nguyên bản sớm nhất có thể."
+],
+[
+"Warning",
+"Không nâng xe bằng kích khi tất cả hành khách chưa rời khỏi xe an toàn."
+],
+[
+"Warning",
+"Luôn nâng xe bằng kích trên bề mặt chắc chắn, bằng phẳng và đảm bảo kích xe ổn định."
+],
+[
+"Warning",
+"Chỉ đặt kích xe tại các điểm nâng được chỉ định trên xe. Không tuân thủ có thể khiến kích xe trượt và gây thương tích nghiêm trọng."
+],
+[
+"Warning",
+"Không làm việc dưới xe đang được nâng."
+],
+[
+"Warning",
+"Chỉ sử dụng kích xe được trang bị từ nhà máy để nâng xe."
+],
+[
+"Warning",
+"Không chạm vào đĩa phanh hoặc khu vực xung quanh phanh vì chúng có thể rất nóng."
+],
+[
+"Warning",
+"Khi lái xe với lốp dự phòng, hãy lái chậm, tránh vào cua gấp, tránh tăng tốc đột ngột, đánh lái gấp và phanh gấp để đảm bảo an toàn cho người lái và hành khách."
+],
+[
+"Warning",
+"Lốp dự phòng không được thiết kế để lái xe ở tốc độ cao. Không tuân thủ biện pháp phòng ngừa này có thể dẫn đến tai nạn gây tử vong hoặc thương tích nghiêm trọng."
+],
+[
+"Caution",
+"Lốp dự phòng được trang bị trên xe CHỈ ĐƯỢC SỬ DỤNG TẠM THỜI. Không sử dụng lốp dự phòng để lái xe liên tục."
+],
+[
+"Caution",
+"Không lái xe vượt quá tốc độ tối đa được chỉ định trên lốp dự phòng."
+]
+],
+"end": [],
+"post": [
+[
+"Warning",
+"Khi lái xe với lốp dự phòng, hãy lái chậm, tránh vào cua gấp, tránh tăng tốc đột ngột, đánh lái gấp và phanh gấp để đảm bảo an toàn cho người lái và hành khách."
+],
+[
+"Warning",
+"Lốp dự phòng không được thiết kế để lái xe ở tốc độ cao. Không tuân thủ biện pháp phòng ngừa này có thể dẫn đến tai nạn gây tử vong hoặc thương tích nghiêm trọng."
+],
+[
+"Caution",
+"Lốp dự phòng được trang bị trên xe CHỈ ĐƯỢC SỬ DỤNG TẠM THỜI. Không sử dụng lốp dự phòng để lái xe liên tục."
+],
+[
+"Caution",
+"Không lái xe vượt quá tốc độ tối đa được chỉ định trên lốp dự phòng."
+],
+[
+"Note",
+"Đặt lốp bị xẹp ở vị trí an toàn và thuận tiện để có thể dễ dàng thay thế hoặc sửa chữa lốp."
+]
+],
+"d": "Nếu xe được trang bị",
+"errg": "Lốp / Mâm",
+"see": [
+"va-lop"
+]
+},
+{
+"id": "cau-binh",
+"g": "dien",
+"ic": "⚡",
+"t": "Kích bình ắc quy 12V",
+"topic": "ac-quy",
+"src": 876,
+"steps": [
+{
+"h": "Đảm bảo xe tắt và ở số Đỗ xe (P).",
+"p": "Nối dây câu bình",
+"w": [
+[
+"Warning",
+"Đảm bảo xe không được kết nối với bộ sạc điện áp cao khi thực hiện khởi động bằng nguồn hỗ trợ. Không tuân thủ có thể gây thương tích nghiêm trọng hoặc tử vong."
+]
+]
+},
+{
+"h": "Mở nắp ca-pô, xem &gt; Khoang trước và khoang sau &gt; Nắp ca-pô phía trước.",
+"p": "Nối dây câu bình",
+"more": {
+"t": "Để mở nắp ca-pô",
+"li": [
+"Kéo lẫy mở nắp ca-pô dưới bảng điều khiển <img class=\"gi\" src=\"img/g/item839_7817.webp\" alt=\"\"> phía người lái hai lần để nhả chốt nắp ca-pô.",
+"Đứng trước xe và nâng nắp ca-pô lên vị trí mở hoàn toàn.",
+"Tháo thanh chống <img class=\"gi\" src=\"img/g/item839_7824.webp\" alt=\"\"> từ ngàm giữ và cắm vào lỗ cố định trên nắp ca-pô, đảm bảo thanh chống được đặt chắc chắn và đúng vị trí."
+],
+"img": [
+"img/item839_7801.webp",
+"img/item839_7808.webp"
+]
+}
+},
+{
+"h": "Xác định vị trí ắc quy 12V bằng cách tháo tấm che <img class=\"gi\" src=\"img/g/item6086_16520.webp\" alt=\"\">.",
+"p": "Nối dây câu bình",
+"img": "img/item6086_16514.webp"
+},
+{
+"h": "Mở nắp bảo vệ cực dương của ắc quy 12V.",
+"p": "Nối dây câu bình"
+},
+{
+"h": "Kết nối dây câu bình màu đỏ với cực dương (+) của ắc quy xe.",
+"p": "Nối dây câu bình",
+"w": [
+[
+"Warning",
+"Không để các dây câu bình tiếp xúc với nhau hoặc với bất kỳ bề mặt kim loại nào ngoài các cực chính xác."
+]
+]
+},
+{
+"h": "Kết nối đầu còn lại của dây câu bình màu đỏ với cực dương (+) của ắc quy còn tốt.",
+"p": "Nối dây câu bình",
+"w": [
+[
+"Warning",
+"Không để các dây câu bình tiếp xúc với nhau hoặc với bất kỳ bề mặt kim loại nào ngoài các cực chính xác."
+]
+]
+},
+{
+"h": "Kết nối dây câu bình màu đen với cực âm (-) của ắc quy còn tốt.",
+"p": "Nối dây câu bình",
+"w": [
+[
+"Warning",
+"Không để các dây câu bình tiếp xúc với nhau hoặc với bất kỳ bề mặt kim loại nào ngoài các cực chính xác."
+]
+]
+},
+{
+"h": "Kết nối đầu còn lại của dây câu bình màu đen với điểm nối mass cực âm (-) của ắc quy xe.",
+"p": "Nối dây câu bình",
+"w": [
+[
+"Warning",
+"Không để các dây câu bình tiếp xúc với nhau hoặc với bất kỳ bề mặt kim loại nào ngoài các cực chính xác."
+]
+]
+},
+{
+"h": "Khởi động xe có ắc quy còn tốt, sau đó bật nguồn xe của bạn.",
+"p": "Nối dây câu bình"
+},
+{
+"h": "Ngắt dây câu bình màu đen khỏi điểm nối mass cực âm (-) của ắc quy xe.",
+"p": "Ngắt dây câu bình",
+"w": [
+[
+"Warning",
+"Không để các dây câu bình tiếp xúc với nhau hoặc với bất kỳ bề mặt kim loại nào ngoài các cực chính xác."
+]
+]
+},
+{
+"h": "Ngắt đầu còn lại của dây câu bình cực âm (-) màu đen khỏi ắc quy còn tốt.",
+"p": "Ngắt dây câu bình",
+"w": [
+[
+"Warning",
+"Không để các dây câu bình tiếp xúc với nhau hoặc với bất kỳ bề mặt kim loại nào ngoài các cực chính xác."
+]
+]
+},
+{
+"h": "Ngắt dây câu bình màu đỏ khỏi cực dương (+) của ắc quy xe.",
+"p": "Ngắt dây câu bình",
+"w": [
+[
+"Warning",
+"Không để các dây câu bình tiếp xúc với nhau hoặc với bất kỳ bề mặt kim loại nào ngoài các cực chính xác."
+]
+]
+},
+{
+"h": "Ngắt đầu còn lại của dây câu bình màu đỏ khỏi cực dương (+) của ắc quy còn tốt.",
+"p": "Ngắt dây câu bình",
+"w": [
+[
+"Warning",
+"Không để các dây câu bình tiếp xúc với nhau hoặc với bất kỳ bề mặt kim loại nào ngoài các cực chính xác."
+]
+]
+}
+],
+"intro": [
+"Nếu ắc quy 12 V bị cạn điện, có thể khởi động xe bằng ắc quy của xe khác và dây câu bình hoặc bằng nguồn điện áp thấp như bộ kích điện di động. Nếu khởi động bằng nguồn hỗ trợ từ xe khác, hãy tuân thủ hướng dẫn của nhà sản xuất xe đó."
+],
+"pre": [
+[
+"Warning",
+"Luôn đọc và tuân thủ hướng dẫn khi thao tác với ắc quy để tránh thương tích nghiêm trọng hoặc tử vong."
+],
+[
+"Warning",
+"Sử dụng trang bị bảo hộ cá nhân (PPE) phù hợp khi thao tác với ắc quy. Không tuân thủ cảnh báo có thể gây thương tích nghiêm trọng hoặc tử vong."
+],
+[
+"Warning",
+"Luôn để mọi nguồn khói, lửa và tia lửa tránh xa ắc quy. Không tuân thủ cảnh báo có thể gây thương tích nghiêm trọng hoặc tử vong."
+],
+[
+"Warning",
+"Không để các dây câu bình tiếp xúc với nhau hoặc với bất kỳ bề mặt kim loại nào ngoài các cực chính xác."
+],
+[
+"Warning",
+"Đảm bảo xe không được kết nối với bộ sạc điện áp cao khi thực hiện khởi động bằng nguồn hỗ trợ. Không tuân thủ có thể gây thương tích nghiêm trọng hoặc tử vong."
+],
+[
+"Warning",
+"Không sử dụng xe để khởi động bằng nguồn hỗ trợ cho xe khác vì có thể gây hư hỏng nghiêm trọng cho xe."
+],
+[
+"Warning",
+"Không cố gắng khởi động xe bằng nguồn hỗ trợ nếu nhiệt độ bên ngoài quá thấp."
+],
+[
+"Warning",
+"Kết nối dây câu bình không đúng cách có thể làm hỏng xe và có khả năng dẫn đến cháy hoặc nổ."
+]
+],
+"end": [],
+"post": [
+[
+"Note",
+"Luôn đảm bảo chỉ sử dụng nguồn 12V để khởi động ắc quy bằng nguồn hỗ trợ."
+],
+[
+"Note",
+"Nếu xe không khởi động, vui lòng liên hệ Cứu hộ trên đường hoặc đưa xe đến Trung tâm Dịch vụ VinFast được ủy quyền để kiểm tra."
+],
+[
+"Note",
+"Để thải bỏ ắc quy an toàn, vui lòng tham khảo quy định pháp luật của quốc gia bạn về việc thải bỏ và tái chế ắc quy."
+]
+]
+},
+{
+"id": "keo-che-do",
+"g": "keo",
+"ic": "🛻",
+"t": "Bật Chế độ Kéo xe",
+"topic": "cuu-ho",
+"src": 881,
+"steps": [
+{
+"h": "Nhấn Thư viện ứng dụng <img class=\"gi\" src=\"img/g/item6114_16547.webp\" alt=\"\"> &gt; Ứng dụng Dịch vụ <img class=\"gi\" src=\"img/g/item6114_16551.webp\" alt=\"\"> &gt; Chế độ Kéo xe."
+},
+{
+"h": "Nhấn Bắt đầu."
+},
+{
+"h": "Nhấn Kích hoạt để kích hoạt Chế độ Kéo xe."
+}
+],
+"intro": [
+"Nếu xe bị hỏng và cần kéo, khuyến nghị sử dụng dịch vụ kéo xe chuyên nghiệp. Khi kéo xe, bánh trước không được tiếp xúc với mặt đất. Bánh xe quay sẽ khiến hệ thống phanh tái sinh tạo ra điện năng, không thể được kiểm soát đúng cách khi xe TẮT. Điều này có thể dẫn đến các bộ phận hệ thống bị quá nhiệt.",
+"Khuyến nghị sử dụng xe tải sàn phẳng hoặc xe cứu hộ tương tự để vận chuyển xe. Tuân thủ hướng dẫn gắn mắt kéo nêu trên trước khi dùng tời kéo xe. Đảm bảo phanh đỗ điện tử đã được nhả và xe ở Sô trung gian (N), kéo xe từ từ lên xe tải sàn phẳng, sau đó tắt xe.",
+"Trước khi kéo xe, đảm bảo nhả phanh tay điện tử EPB và chọn Sô trung gian (N)."
+],
+"pre": [
+[
+"Warning",
+"Nếu xe bị lỗi điện, xe có thể gây nguy hiểm về an toàn. Hãy tìm kiếm hỗ trợ ngay lập tức và đứng tránh xa xe."
+],
+[
+"Warning",
+"Không vận chuyển xe ở vị trí mà bánh xe có thể quay vì có thể dẫn đến hư hỏng nghiêm trọng và quá nhiệt các hệ thống vận hành. Trong trường hợp hiếm gặp khi quá nhiệt nghiêm trọng, các bộ phận xung quanh có thể bắt lửa."
+],
+[
+"Caution",
+"Không vận chuyển xe bằng bất kỳ phương pháp nào không được VinFast khuyến nghị."
+],
+[
+"Warning",
+"Xe được trang bị các bộ phận điện áp cao (xem &gt; Các bộ phận điện áp cao) có thể bị hư hỏng trong trường hợp va chạm. Điều quan trọng là phải giả định các bộ phận này vẫn có điện trước khi vận chuyển xe."
+],
+[
+"Warning",
+"Luôn tuân thủ các biện pháp an toàn điện áp cao, như mặc trang bị bảo hộ, v.v. cho đến khi nhân viên ứng phó khẩn cấp đánh giá xe và xác nhận tất cả hệ thống điện áp cao không còn hoạt động. Không tuân thủ có thể dẫn đến thương tích nghiêm trọng."
+]
+],
+"end": [
+"Để tắt Chế độ Kéo xe thủ công: Chuyển cần số sang vị trí khác Đỗ xe (P). Hoặc, Nhấn Thoát Chế độ Kéo xe."
+],
+"post": [],
+"d": "Nếu xe có chế độ này",
+"img": "img/item6114_16623.webp",
+"need": [
+"Cần số ở vị trí Đỗ xe (P)",
+"Bàn đạp phanh được nhấn",
+"Chìa khóa điều khiển từ xa hợp lệ hiện diện bên trong xe",
+"Ắc quy điện áp thấp ở tình trạng bình thường"
+],
+"see": [
+"moc-truoc",
+"moc-sau"
+]
+},
+{
+"id": "moc-truoc",
+"g": "keo",
+"ic": "🪝",
+"t": "Lắp mắt kéo phía trước",
+"topic": "cuu-ho",
+"src": 884,
+"steps": [
+{
+"h": "Xác định vị trí nắp che móc kéo <img class=\"gi\" src=\"img/g/item6114_16564.webp\" alt=\"\"> trên cản trước.",
+"img": "img/item6114_16558.webp"
+},
+{
+"h": "Tháo nắp lỗ bằng cách dùng tay ấn vào phần góc trên bên trái tạo khe hở ở góc dưới bên phải. Sau đó, dùng dụng cụ đầu nhỏ, dẹt để cạy nắp từ phía đối diện và mở điểm lắp móc kéo.",
+"img": "img/item6114_16558.webp"
+},
+{
+"h": "Lắp mắt kéo <img class=\"gi\" src=\"img/g/item6114_16571.webp\" alt=\"\"> bằng cách xoay theo chiều kim đồng hồ vào lỗ kéo cho đến khi được cố định hoàn toàn.",
+"img": "img/item6114_16558.webp"
+},
+{
+"h": "Xoay ngược chiều kim đồng hồ để tháo mắt kéo <img class=\"gi\" src=\"img/g/item6114_16578.webp\" alt=\"\">, sau đó lắp lại nắp che mắt kéo <img class=\"gi\" src=\"img/g/item6114_16583.webp\" alt=\"\">.",
+"img": "img/item6114_16558.webp",
+"p": "Sau khi kéo xong"
+}
+],
+"intro": [
+"Nếu xe bị hỏng và cần kéo, khuyến nghị sử dụng dịch vụ kéo xe chuyên nghiệp. Khi kéo xe, bánh trước không được tiếp xúc với mặt đất. Bánh xe quay sẽ khiến hệ thống phanh tái sinh tạo ra điện năng, không thể được kiểm soát đúng cách khi xe TẮT. Điều này có thể dẫn đến các bộ phận hệ thống bị quá nhiệt.",
+"Khuyến nghị sử dụng xe tải sàn phẳng hoặc xe cứu hộ tương tự để vận chuyển xe. Tuân thủ hướng dẫn gắn mắt kéo nêu trên trước khi dùng tời kéo xe. Đảm bảo phanh đỗ điện tử đã được nhả và xe ở Sô trung gian (N), kéo xe từ từ lên xe tải sàn phẳng, sau đó tắt xe.",
+"Trước khi kéo xe, đảm bảo nhả phanh tay điện tử EPB và chọn Sô trung gian (N).",
+"Mở cửa hậu và nâng tấm che sàn khoang hành lý bằng lẫy. Mắt kéo nằm dưới ngăn chứa đồ sàn phía sau."
+],
+"pre": [
+[
+"Warning",
+"Nếu xe bị lỗi điện, xe có thể gây nguy hiểm về an toàn. Hãy tìm kiếm hỗ trợ ngay lập tức và đứng tránh xa xe."
+],
+[
+"Warning",
+"Không vận chuyển xe ở vị trí mà bánh xe có thể quay vì có thể dẫn đến hư hỏng nghiêm trọng và quá nhiệt các hệ thống vận hành. Trong trường hợp hiếm gặp khi quá nhiệt nghiêm trọng, các bộ phận xung quanh có thể bắt lửa."
+],
+[
+"Caution",
+"Không vận chuyển xe bằng bất kỳ phương pháp nào không được VinFast khuyến nghị."
+],
+[
+"Warning",
+"Xe được trang bị các bộ phận điện áp cao (xem &gt; Các bộ phận điện áp cao) có thể bị hư hỏng trong trường hợp va chạm. Điều quan trọng là phải giả định các bộ phận này vẫn có điện trước khi vận chuyển xe."
+],
+[
+"Warning",
+"Luôn tuân thủ các biện pháp an toàn điện áp cao, như mặc trang bị bảo hộ, v.v. cho đến khi nhân viên ứng phó khẩn cấp đánh giá xe và xác nhận tất cả hệ thống điện áp cao không còn hoạt động. Không tuân thủ có thể dẫn đến thương tích nghiêm trọng."
+]
+],
+"end": [],
+"post": [],
+"img": "img/item6114_16623.webp",
+"see": [
+"keo-che-do",
+"moc-sau"
+]
+},
+{
+"id": "moc-sau",
+"g": "keo",
+"ic": "🪝",
+"t": "Lắp mắt kéo phía sau",
+"topic": "cuu-ho",
+"src": 885,
+"steps": [
+{
+"h": "Tìm nắp che mắt kéo <img class=\"gi\" src=\"img/g/item6114_16595.webp\" alt=\"\"> trên cản sau. Dùng tay ấn vào hai vị trí ở mép dưới của nắp che, mỗi vị trí cách cạnh bên khoảng 1/3 chiều rộng nắp. Sau khi nhả các ngàm giữ, dùng tay hoặc dụng cụ nhựa đầu dẹt nhẹ nhàng cạy ở mép trên để tháo nắp che.",
+"img": "img/item6114_16589.webp"
+},
+{
+"h": "Tháo nắp che mắt kéo để tìm vị trí lắp mắt kéo.",
+"img": "img/item6114_16589.webp"
+},
+{
+"h": "Lắp mắt kéo <img class=\"gi\" src=\"img/g/item6114_16600.webp\" alt=\"\"> bằng cách xoay theo chiều kim đồng hồ vào lỗ kéo cho đến khi được cố định hoàn toàn.",
+"img": "img/item6114_16589.webp",
+"w": [
+[
+"Caution",
+"Đảm bảo mắt kéo được cố định đúng cách trước khi kéo xe."
+]
+]
+},
+{
+"h": "Xoay ngược chiều kim đồng hồ để tháo mắt kéo <img class=\"gi\" src=\"img/g/item6114_16605.webp\" alt=\"\">, sau đó lắp lại nắp che mắt kéo <img class=\"gi\" src=\"img/g/item6114_16611.webp\" alt=\"\">.",
+"img": "img/item6114_16589.webp",
+"p": "Sau khi kéo xong"
+}
+],
+"intro": [
+"Nếu xe bị hỏng và cần kéo, khuyến nghị sử dụng dịch vụ kéo xe chuyên nghiệp. Khi kéo xe, bánh trước không được tiếp xúc với mặt đất. Bánh xe quay sẽ khiến hệ thống phanh tái sinh tạo ra điện năng, không thể được kiểm soát đúng cách khi xe TẮT. Điều này có thể dẫn đến các bộ phận hệ thống bị quá nhiệt.",
+"Khuyến nghị sử dụng xe tải sàn phẳng hoặc xe cứu hộ tương tự để vận chuyển xe. Tuân thủ hướng dẫn gắn mắt kéo nêu trên trước khi dùng tời kéo xe. Đảm bảo phanh đỗ điện tử đã được nhả và xe ở Sô trung gian (N), kéo xe từ từ lên xe tải sàn phẳng, sau đó tắt xe.",
+"Trước khi kéo xe, đảm bảo nhả phanh tay điện tử EPB và chọn Sô trung gian (N).",
+"Mở cửa hậu và nâng tấm che sàn khoang hành lý bằng lẫy. Mắt kéo nằm dưới ngăn chứa đồ sàn phía sau."
+],
+"pre": [
+[
+"Warning",
+"Nếu xe bị lỗi điện, xe có thể gây nguy hiểm về an toàn. Hãy tìm kiếm hỗ trợ ngay lập tức và đứng tránh xa xe."
+],
+[
+"Warning",
+"Không vận chuyển xe ở vị trí mà bánh xe có thể quay vì có thể dẫn đến hư hỏng nghiêm trọng và quá nhiệt các hệ thống vận hành. Trong trường hợp hiếm gặp khi quá nhiệt nghiêm trọng, các bộ phận xung quanh có thể bắt lửa."
+],
+[
+"Caution",
+"Không vận chuyển xe bằng bất kỳ phương pháp nào không được VinFast khuyến nghị."
+],
+[
+"Warning",
+"Xe được trang bị các bộ phận điện áp cao (xem &gt; Các bộ phận điện áp cao) có thể bị hư hỏng trong trường hợp va chạm. Điều quan trọng là phải giả định các bộ phận này vẫn có điện trước khi vận chuyển xe."
+],
+[
+"Warning",
+"Luôn tuân thủ các biện pháp an toàn điện áp cao, như mặc trang bị bảo hộ, v.v. cho đến khi nhân viên ứng phó khẩn cấp đánh giá xe và xác nhận tất cả hệ thống điện áp cao không còn hoạt động. Không tuân thủ có thể dẫn đến thương tích nghiêm trọng."
+],
+[
+"Caution",
+"Đảm bảo mắt kéo được cố định đúng cách trước khi kéo xe."
+]
+],
+"end": [],
+"post": [],
+"img": "img/item6114_16623.webp",
+"see": [
+"keo-che-do",
+"moc-truoc"
+]
+}
+]

@@ -40,6 +40,7 @@ function openMenu() {
     <div class="mtop"><b>Menu</b><button class="mclose" aria-label="Đóng menu">✕</button></div>
     <a class="mitem" href="#/">🏠 Trang chủ</a>
     <a class="mitem hot" href="#/help">🆘 Xe đang gặp sự cố</a>
+    <a class="mitem" href="#/guide">👣 Làm theo từng bước</a>
     <a class="mitem" href="#/lights">🚨 Đèn nào đang sáng?</a>
     <a class="mitem" href="#/start">🚀 Mới lái xe? Bắt đầu từ đây</a>
     <a class="mitem" href="#/checklist">📋 Checklist khi nhận xe</a>

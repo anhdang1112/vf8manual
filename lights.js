@@ -76,11 +76,12 @@ window.addEventListener("hashchange", sheetClose);
 /* ---------- Xe đang gặp sự cố ---------- */
 const HELP = [
   {ic: "🚨", t: "Có đèn lạ sáng trên màn hình lái", d: "Tra theo biểu tượng và màu", href: "#/lights"},
-  {ic: "⚡", t: "Xe không lên điện, hết ắc quy 12V", d: "Khởi động bằng nguồn hỗ trợ", href: "#/topic/ac-quy"},
-  {ic: "⭕", t: "Thủng lốp, cần kích hoặc kéo xe", d: "Kích xe, vá lốp, kéo xe", href: "#/topic/cuu-ho"},
+  {ic: "⚡", t: "Xe không lên điện, hết ắc quy 12V", d: "Kích bình từng bước", href: "#/guide/cau-binh"},
+  {ic: "⭕", t: "Thủng lốp", d: "Vá hoặc thay lốp từng bước", href: "#/guide/nhom-lop"},
+  {ic: "🛻", t: "Cần kéo xe", d: "Cách kéo được phép, lắp mắt kéo", href: "#/guide/nhom-keo"},
   {ic: "🆘", t: "Va chạm, cần gọi khẩn cấp từ xe", d: "Nút SOS trên xe (nếu có)", href: "#/topic/lien-he"},
   {ic: "🌊", t: "Gặp đường ngập nước", d: "Lưu ý trước khi đi qua", href: "#/topic/ngap-nuoc"},
-  {ic: "🔌", t: "Sạc không vào, báo lỗi sạc", d: "Lỗi chủ xe đã gặp", g: "Pin / Sạc"},
+  {ic: "🔌", t: "Sạc không vào, tay cầm sạc bị kẹt", d: "Xử lý từng bước", href: "#/guide/nhom-sac"},
   {ic: "🗝️", t: "Không nhận chìa, cửa hoặc app trục trặc", d: "Lỗi chủ xe đã gặp", g: "Khóa / Chìa khóa / App"},
   {ic: "🖥️", t: "Màn hình đơ, mất tiếng", d: "Lỗi chủ xe đã gặp", g: "Màn hình / Giải trí"}
 ];

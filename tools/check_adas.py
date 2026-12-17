@@ -63,6 +63,18 @@ for l in json.load(open(ROOT / "data/lights.json", encoding="utf8")):
     errk_check("đèn " + l["t"], l.get("errk"))
     if "sec" in l and chunks.get(l["sec"], {}).get("path", [""])[:1] != [l["sect"]]: bad3.append(f'đèn {l["t"]}: mục HDSD lệch, chạy lại build_lights.py')
     bad3 += [f'đèn {l["t"]}: thiếu ảnh {i}' for i in l["img"] if not (ROOT / i).exists()]
+# hướng dẫn từng bước (tools/build_guides.py): chữ của mọi bước/cảnh báo phải còn nguyên trong HDSD
+import html as H
+flat = lambda s: re.sub(r"[\W_]+", "", H.unescape(re.sub(r"<[^>]+>", "", s))).lower()
+ALL = flat(" ".join(c["text"] for c in chunks.values()))
+ng = 0
+for g in json.load(open(ROOT / "data/guides.json", encoding="utf8")):
+    for t in [s["h"] for s in g["steps"]] + [w[1] for s in g["steps"] for w in s.get("w", [])] + [x[1] for x in g["pre"] + g["post"]] + g["intro"] + g.get("need", []) + [l for s in g["steps"] for l in s.get("more", {}).get("li", [])]:
+        ng += 1
+        if flat(t) not in ALL: bad3.append(f'guide {g["id"]}: không còn nguyên văn trong HDSD: {t[:70]}')
+    for f in set(re.findall(r"img/[\w/-]+\.webp", json.dumps(g))):
+        if not (ROOT / f).exists(): bad3.append(f'guide {g["id"]}: thiếu ảnh {f}')
+print(f"hướng dẫn từng bước: đã đối chiếu {ng} câu")
 print(f'errk (lỗi cộng đồng): {len(bad3)} lỗi')
 for b in bad3: print("  -", b)
 sys.exit(1 if bad or bad2 or bad3 else 0)
