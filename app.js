@@ -227,40 +227,54 @@ const topicFig = t => { if (!TOPIC_FIG) buildTopicFigs(); return TOPIC_FIG[t.id]
 const findTopic = id => TOPIC_GROUPS.flatMap(g => g.topics).find(x => x.id === id);
 
 function homeView() {
-  const chips = ["Cách sạc xe", "Mở cốp sau", "Chế độ lái", "Đèn cảnh báo trên taplo"];
-  const urgent = [["ac-quy", "⚡", "Hết điện 12V"], ["cuu-ho", "🆘", "Kéo xe / vá lốp"], ["lien-he", "☎️", "Gọi VinFast"], ["den-canh-bao", "🚨", "Đèn cảnh báo"]];
+  const resume = resumeCard();
+  const rows = [
+    ["🚀", "Mới lái xe? Bắt đầu từ đây", "8 việc cần biết trước lần lái đầu", "#/start"],
+    ["📋", "Checklist khi nhận xe", "Kiểm tại đại lý, cài đặt, tuần đầu", "#/checklist"],
+    ["🧠", "Hiểu ADAS cho người mới", `${ADAS.cards.length} hệ thống hỗ trợ lái`, "#/adas"],
+    ["🛠️", "Lỗi thường gặp", `${ERRS.length} lỗi chủ xe đã báo và cách xử lý`, "#/errors"]
+  ].filter(r => r[3] !== resume.href);
   app.innerHTML = `
     ${safetyTip()}
     <section class="hero">
-      <p class="eyebrow">VinFast VF 8 All New</p>
       <h1>Bạn cần biết gì về xe?</h1>
       <form class="ask" id="askf" role="search">
         <input id="q" type="search" placeholder="Hỏi nhanh về xe…" autocomplete="off" aria-label="Câu hỏi" enterkeyhint="search">
         <button type="submit" aria-label="Hỏi">Hỏi</button>
       </form>
-      <div class="chips">${chips.map(c => `<button class="chip" data-q="${esc(c)}">${esc(c)}</button>`).join("")}</div>
     </section>
-    <section class="urgent"><h2>Cần gấp</h2><div class="urow">${urgent.map(([id, ic, t]) => `<a href="#/topic/${id}"><span>${ic}</span>${t}</a>`).join("")}</div></section>
-    ${startCard()}
-    ${checklistBanner()}
-    ${adasBanner()}
+    <section class="sos" aria-label="Cần gấp"><a class="main" href="#/help"><span>🆘</span><b>Xe đang gặp sự cố</b></a><a href="#/lights"><span>🚨</span><b>Đèn nào đang sáng?</b></a></section>
+    ${resume.html}
     ${recentRows()}
-    ${errorsBanner()}
     ${groupCards()}
+    <section class="tg"><h2>Hướng dẫn cho chủ xe</h2><div class="rows">${rows.map(([ic, t, d, h]) => `<a href="${h}"><span class="ric">${ic}</span><span class="rtx"><b>${t}</b><small>${d}</small></span><span class="gch">›</span></a>`).join("")}</div></section>
     <p class="note">Tóm tắt do Claude soạn sẵn từ Hướng dẫn sử dụng chính hãng; luôn có nút xem nguyên văn để đối chiếu.</p>`;
   bindAsk();
   bindHome();
-  app.querySelectorAll(".chip").forEach(b => b.onclick = () => { Store.push("searches", b.dataset.q, 6); location.hash = "#/ask/" + encodeURIComponent(b.dataset.q); });
   window.scrollTo(0, 0);
+}
+
+// Việc đang làm dở: checklist nhận xe (phần đầu tiên chưa xong) -> Mới lái xe -> không hiện gì
+function resumeCard() {
+  const card = (href, ic, t, n, tot) => ({href, html: `<a class="startcard" href="${href}"><span class="sci">${ic}</span><span class="sct"><b>${t}</b><small>Đã xong ${n}/${tot}</small><i style="--p:${Math.round(n / tot * 100)}%"></i></span><span class="gch">›</span></a>`});
+  const cs = CKL.sections.filter(s => !s.repeat);
+  if (cs.some(s => ckCount(s))) {
+    const s = cs.find(x => ckCount(x) && ckCount(x) < x.items.length) || cs.find(x => ckCount(x) < x.items.length);
+    if (s) return card("#/checklist", s.ic, "Làm tiếp: " + esc(s.t), ckCount(s), s.items.length);
+  }
+  const n = START_STEPS.filter(s => startDone()[s.id]).length;
+  return n < START_STEPS.length ? card("#/start", "🚀", n ? "Làm tiếp: Mới lái xe" : "Mới lái xe? Bắt đầu từ đây", n, START_STEPS.length) : {href: "", html: ""};
 }
 
 function topicView(id) {
   const t = findTopic(id);
   if (!t) return homeView();
+  if (id === "den-canh-bao" && LIGHTS.length) return lightsView();
   const gi = TOPIC_GROUPS.findIndex(g => g.topics.includes(t)), g = TOPIC_GROUPS[gi];
   const chunks = topicChunks(t);
   app.innerHTML = `<a class="back" href="#/group/${gi}">‹ ${esc(g.name)}</a>
     <header class="thead g${gi}"><span class="tic">${t.ic}</span><div class="tht"><h1>${esc(t.t)}</h1><p>${esc(g.name)}</p></div><button class="fav" data-fav="${t.id}" aria-label="Lưu yêu thích" aria-pressed="false">☆</button></header>
+    ${CALL_TOPICS.has(id) ? callBtn() : ""}
     ${chunks.length ? renderGroups(chunks) : `<p class="empty">Không tìm thấy nội dung. Hãy mở bản gốc.</p>`}
     <div class="actions"><a class="btn ghost" target="_blank" rel="noopener" href="${chunks[0] ? officialUrl(chunks[0]) : OFFICIAL}">Mở bản gốc của VinFast ↗</a></div>`;
   topicDecorate(t);
@@ -285,7 +299,7 @@ function askView(q) {
   hits.forEach(h => { if (!seen.has(h.c.u) && top.length < 3) { seen.add(h.c.u); top.push(h); } });
   app.innerHTML = `<a class="back" href="#/">‹ Trang chủ</a>
     <form class="ask solo" id="askf"><input id="q" type="search" value="${esc(q)}" aria-label="Câu hỏi" enterkeyhint="search"><button type="submit">Hỏi</button></form>
-    ${adasHint(q)}
+    ${lightHint(q)}${adasHint(q)}
     ${none ? `<p class="empty">Không tìm thấy mục nào trong Hướng dẫn sử dụng khớp với câu hỏi này.<br>Thử diễn đạt khác, hoặc chọn một chức năng ở <a href="#/">trang chủ</a>.</p>` : `
     ${weak ? `<p class="notice">Chưa chắc chắn: đây là các mục <b>gần nhất</b> trong Hướng dẫn sử dụng, hãy đọc kỹ xem có đúng ý không.</p>` : ""}
     ${top.map((h, i) => `<article class="card ans${i === 0 && !weak ? " best" : ""}${weak ? " low" : ""}">
@@ -307,7 +321,9 @@ function route() {
   if (!CHUNKS.length) return;
   const [, kind, a, b] = location.hash.split("/");
   if (kind === "topic") topicView(a);
-  else if (kind === "errors") errorsView();
+  else if (kind === "errors") errorsView(decodeURIComponent(a || ""));
+  else if (kind === "help") helpView();
+  else if (kind === "lights" && LIGHTS.length) lightsView();
   else if (kind === "checklist") checklistView();
   else if (kind === "adas") a ? adasCardView(a) : adasView();
   else if (kind === "search") searchView();
@@ -329,6 +345,7 @@ async function init() {
     ERRS = await (await fetch("data/errors.json")).json().catch(() => []);
     ADAS = await (await fetch("data/adas.json")).json().catch(() => ADAS);
     CKL = await (await fetch("data/checklist.json")).json().catch(() => CKL);
+    LIGHTS = await (await fetch("data/lights.json")).json().catch(() => []);
   } catch (e) {
     app.innerHTML = `<p class="empty">Không tải được dữ liệu hướng dẫn. Kiểm tra kết nối rồi tải lại trang.</p>`;
     return;
@@ -343,7 +360,7 @@ async function init() {
   offlineHint();
 }
 init();
-const APP_VERSION = "v16 · 17/12/2026";
+const APP_VERSION = "v17 · 17/12/2026";
 $(".foot").insertAdjacentHTML("beforeend", `<span class="ver">Phiên bản app: ${APP_VERSION}</span>`);
 if ("serviceWorker" in navigator) {
   const had = !!navigator.serviceWorker.controller;

@@ -58,6 +58,11 @@ errk_check("adas tổng quan", data.get("errk"))
 for c in data["cards"]: errk_check("adas " + c["id"], c.get("errk"))
 for s in ck["sections"]:
     for it in s["items"]: errk_check(f'checklist {s["id"]}.{it["id"]}', it.get("errk"))
+# đèn cảnh báo (tools/build_lights.py): mục HDSD đúng tiêu đề, đủ ảnh, errk khớp
+for l in json.load(open(ROOT / "data/lights.json", encoding="utf8")):
+    errk_check("đèn " + l["t"], l.get("errk"))
+    if "sec" in l and chunks.get(l["sec"], {}).get("path", [""])[:1] != [l["sect"]]: bad3.append(f'đèn {l["t"]}: mục HDSD lệch, chạy lại build_lights.py')
+    bad3 += [f'đèn {l["t"]}: thiếu ảnh {i}' for i in l["img"] if not (ROOT / i).exists()]
 print(f'errk (lỗi cộng đồng): {len(bad3)} lỗi')
 for b in bad3: print("  -", b)
 sys.exit(1 if bad or bad2 or bad3 else 0)

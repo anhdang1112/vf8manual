@@ -1,8 +1,8 @@
 // Cache app shell + dữ liệu hướng dẫn để dùng offline; ảnh HDSD cache dần khi đã xem.
-const V = "vf8-v16";
-const SHELL = ["./", "index.html", "style.css", "app.js", "topics.js", "errors.js", "data/manual.json", "data/summaries.json", "data/figs.json", "data/errors.json", "data/adas.json", "adas.js", "data/checklist.json", "checklist.js", "manifest.webmanifest", "icons/logo.png", "img/interior.jpg", "menu.js", "nav.js", "data/fighash.json", "icons/icon-192.png", "icons/icon-512.png"];
+const V = "vf8-v17";
+const SHELL = ["./", "index.html", "style.css", "app.js", "topics.js", "errors.js", "data/manual.json", "data/summaries.json", "data/figs.json", "data/errors.json", "data/adas.json", "adas.js", "data/checklist.json", "data/lights.json", "lights.js", "checklist.js", "manifest.webmanifest", "icons/logo.png", "img/interior.jpg", "menu.js", "nav.js", "data/fighash.json", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL).then(() => fetch("data/lights.json")).then(r => r.json()).then(l => c.addAll(l.flatMap(x => x.img)))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));

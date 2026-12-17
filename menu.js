@@ -10,12 +10,9 @@ const GROUP_META = [
 
 function groupCards() {
   return `<section class="tg"><h2>Chức năng theo nhóm</h2><div class="gcards">${TOPIC_GROUPS.map((g, gi) => {
-    const thumbs = g.topics.map(t => topicFig(t)).filter(Boolean).slice(0, 3);
     return `<a class="gcard g${gi}" href="#/group/${gi}">
       <span class="gic">${GROUP_META[gi].ic}</span>
-      <span class="gtx"><b>${esc(g.name)}</b><small>${esc(GROUP_META[gi].desc)}</small><em>${g.topics.length} chức năng</em></span>
-      <span class="gth">${thumbs.map(f => `<img src="${thumb(f)}" alt="" loading="lazy">`).join("")}</span>
-      <span class="gch">›</span></a>`;
+      <span class="gtx"><b>${esc(g.name)}</b><small>${esc(GROUP_META[gi].desc)}</small></span></a>`;
   }).join("")}</div></section>`;
 }
 
@@ -42,6 +39,8 @@ function openMenu() {
   m.innerHTML = `<div class="mback"></div><aside class="mpanel" role="dialog" aria-label="Menu">
     <div class="mtop"><b>Menu</b><button class="mclose" aria-label="Đóng menu">✕</button></div>
     <a class="mitem" href="#/">🏠 Trang chủ</a>
+    <a class="mitem hot" href="#/help">🆘 Xe đang gặp sự cố</a>
+    <a class="mitem" href="#/lights">🚨 Đèn nào đang sáng?</a>
     <a class="mitem" href="#/start">🚀 Mới lái xe? Bắt đầu từ đây</a>
     <a class="mitem" href="#/checklist">📋 Checklist khi nhận xe</a>
     <a class="mitem" href="#/adas">🧠 Hiểu ADAS cho người mới</a>

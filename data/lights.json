@@ -1,0 +1,197 @@
+[
+{
+"t": "Đèn định vị",
+"img": [
+"img/l/item3670_129916.webp"
+],
+"c": "green",
+"topic": "den"
+},
+{
+"t": "Đèn chiếu gần",
+"img": [
+"img/l/item3670_129911.webp"
+],
+"c": "green",
+"topic": "den"
+},
+{
+"t": "Đèn báo rẽ/Đèn cảnh báo nguy hiểm",
+"img": [
+"img/l/item3670_129907.webp",
+"img/l/item3670_129903.webp"
+],
+"c": "green",
+"topic": "den",
+"errk": [
+"Mất một vế xi nhan"
+]
+},
+{
+"t": "Xe sẵn sàng vận hành",
+"img": [
+"img/l/item3670_129899.webp"
+],
+"c": "green",
+"topic": "khoi-dong",
+"errk": [
+"Không hiện READY"
+]
+},
+{
+"t": "Đèn chiếu xa",
+"img": [
+"img/l/item3670_129893.webp"
+],
+"c": "blue",
+"topic": "den"
+},
+{
+"t": "Hệ thống ABS bị lỗi",
+"img": [
+"img/l/item3670_129888.webp"
+],
+"c": "amber",
+"sec": 345,
+"sect": "Hệ thống chống bó cứng phanh (ABS)"
+},
+{
+"t": "Lỗi phanh đỗ xe",
+"img": [
+"img/l/item3670_129884.webp"
+],
+"c": "amber",
+"topic": "phanh-tay",
+"errk": [
+"vào số D mà vẫn hiện phanh tay"
+]
+},
+{
+"t": "ESC/TCS tắt",
+"img": [
+"img/l/item3670_129880.webp"
+],
+"c": "amber",
+"sec": 348,
+"sect": "Hệ thống cân bằng điện tử (ESC)"
+},
+{
+"t": "Chế độ công suất thấp",
+"img": [
+"img/l/item3670_129875.webp"
+],
+"c": "amber",
+"topic": "pin",
+"errk": [
+"hiện biểu tượng con rùa"
+]
+},
+{
+"t": "Cảnh báo an toàn",
+"img": [
+"img/l/item3670_129869.webp"
+],
+"c": "red"
+},
+{
+"t": "Đã kích hoạt phanh đỗ xe",
+"img": [
+"img/l/item3670_129864.webp"
+],
+"c": "red",
+"topic": "phanh-tay",
+"errk": [
+"vào số D mà vẫn hiện phanh tay"
+]
+},
+{
+"t": "Lỗi hệ thống phanh",
+"img": [
+"img/l/item3670_129860.webp"
+],
+"c": "red"
+},
+{
+"t": "Lỗi hệ thống EV",
+"img": [
+"img/l/item3670_129856.webp"
+],
+"c": "red"
+},
+{
+"t": "Lỗi túi khí",
+"img": [
+"img/l/item3670_129852.webp"
+],
+"c": "red",
+"topic": "tui-khi",
+"errk": [
+"Báo lỗi túi khí sau 'ảo'"
+]
+},
+{
+"t": "Nhắc nhở dây an toàn",
+"img": [
+"img/l/item3670_129848.webp"
+],
+"c": "red",
+"topic": "day-dai",
+"errk": [
+"cảnh báo chưa cài dây an toàn hàng ghế sau"
+]
+},
+{
+"t": "Tự động giữ phanh đang hoạt động",
+"img": [
+"img/l/item3670_129842.webp"
+],
+"c": "green",
+"topic": "phanh-tay",
+"errk": [
+"Auto Hold lỗi"
+]
+},
+{
+"t": "Nhắc nhở cửa chưa đóng",
+"img": [
+"img/l/item3670_129837.webp"
+],
+"c": "red"
+},
+{
+"t": "Nhắc nhở cửa hậu chưa đóng",
+"img": [
+"img/l/item3670_129833.webp"
+],
+"c": "red",
+"sec": 50,
+"sect": "Cửa hậu"
+},
+{
+"t": "Lỗi hệ thống hỗ trợ xuống dốc",
+"img": [
+"img/l/item3670_129829.webp"
+],
+"c": "amber",
+"sec": 354,
+"sect": "Hỗ trợ xuống dốc (HDC)"
+},
+{
+"t": "Hệ thống hỗ trợ xuống dốc ở chế độ chờ",
+"img": [
+"img/l/item3670_129824.webp"
+],
+"c": "white",
+"sec": 354,
+"sect": "Hỗ trợ xuống dốc (HDC)"
+},
+{
+"t": "Hệ thống hỗ trợ xuống dốc đang hoạt động",
+"img": [
+"img/l/item3670_129820.webp"
+],
+"c": "green",
+"sec": 354,
+"sect": "Hỗ trợ xuống dốc (HDC)"
+}
+]

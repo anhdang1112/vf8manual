@@ -98,7 +98,7 @@ function searchView() {
     if (!app.contains(q)) return app.removeEventListener("click", h);
     const b = e.target.closest("[data-q]"); if (b) go(b.dataset.q);
     if (e.target.id === "clrh") { Store.set("searches", []); searchView(); }
-    const ea = e.target.closest("[data-eq]"); if (ea) { EF.q = ""; EF.status = ""; EF.group = ""; }
+    const ea = e.target.closest("[data-eq]"); if (ea) { EF.q = ea.dataset.eq.split(/\s+/).slice(0, 8).join(" "); EF.status = ""; EF.tips = true; } // mở đúng lỗi vừa chọn
   });
   if (SR) {
     $("#mic").onclick = () => {

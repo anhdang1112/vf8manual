@@ -47,7 +47,7 @@ function errCard(e, open) {
 // ngày báo mới nhất trong dữ liệu (dd/mm/yyyy) -> tự cập nhật mỗi lần chạy tools/build_errors.py
 const errLastDate = () => ERRS.map(e => e.date).filter(d => /^\d\d\/\d\d\/\d{4}$/.test(d))
   .sort((a, b) => a.split("/").reverse().join("").localeCompare(b.split("/").reverse().join(""))).pop() || "";
-const errDisclaimer = () => `<div class="edisc"><span>⚠️</span><p><b>Thông tin do cộng đồng chủ xe chia sẻ</b> (nhóm VF8 All New, từ 10/10/2026${errLastDate() ? " đến " + errLastDate() : ""}), chỉ để tham khảo, <b>không phải hướng dẫn chính hãng VinFast</b>. Lỗi liên quan an toàn (phanh, lái, pin, túi khí) nên mang ra xưởng kiểm tra.</p></div>`;
+const errDisclaimer = () => `<div class="edisc"><span>⚠️</span><p><b>Chủ xe chia sẻ, không phải hướng dẫn chính hãng VinFast.</b> Lỗi phanh, lái, pin, túi khí: mang xe ra xưởng kiểm tra.${errLastDate() ? ` <small>Cập nhật đến ${errLastDate()}.</small>` : ""}</p></div>`;
 
 function errFiltered() {
   const toks = words(EF.q).filter(w => !STOP.has(w));
@@ -63,11 +63,25 @@ function errFiltered() {
   }).sort((a, b) => b.n - a.n || a.id - b.id);
 }
 
-function errList() {
-  const list = errFiltered();
+const EPAGE = 12;
+const errIdle = () => !EF.q.trim() && !EF.status && !EF.group; // chưa lọc gì -> màn tổng quan
+function errList(max = EPAGE) {
+  const list = errFiltered(), idle = errIdle();
+  $("#egr").hidden = !EF.group;
+  $(".etools").hidden = idle;
   $("#ecount").textContent = list.length + " lỗi";
-  $("#elist").innerHTML = list.length ? list.map(e => errCard(e)).join("") : `<p class="empty">Không có lỗi nào khớp bộ lọc. Thử bỏ bớt bộ lọc hoặc đổi từ khóa.</p>`;
+  if (!list.length) { $("#elist").innerHTML = `<p class="empty">Không có lỗi nào khớp bộ lọc. Thử bỏ bớt bộ lọc hoặc đổi từ khóa.</p>`; return; }
+  if (idle) {
+    const gs = [...new Set(ERRS.map(e => e.group))].map(g => [g, list.filter(e => e.group === g).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+    $("#elist").innerHTML = `<h2>Chọn nhóm</h2><div class="rows">${gs.map(([g, n]) => `<a href="#/errors/${encodeURIComponent(g)}"><span class="ric">${EG_IC[g] || "🛠️"}</span><span class="rtx"><b>${esc(g)}</b></span><span class="rn">${n}</span><span class="gch">›</span></a>`).join("")}</div>
+      <h2>Nhiều người gặp nhất</h2>${list.slice(0, 5).map(e => errCard(e)).join("")}`;
+    return;
+  }
+  $("#elist").innerHTML = list.slice(0, max).map(e => errCard(e)).join("") + (list.length > max ? `<button class="btn ghost more" id="emore">Xem thêm ${Math.min(EPAGE, list.length - max)} lỗi (còn ${list.length - max})</button>` : "");
+  const more = $("#emore");
+  if (more) more.onclick = () => { const first = max; errList(max + EPAGE); const c = $("#elist").children[first]; if (c) c.querySelector("summary").focus(); };
 }
+const EG_IC = {"ADAS / Cảm biến / Camera": "📷", "Đèn / Điện": "💡", "Điều hòa": "❄️", "Động cơ điện / Truyền động": "⚙️", "Khóa / Chìa khóa / App": "🗝️", "Lốp / Mâm": "⭕", "Màn hình / Giải trí": "🖥️", "Nội thất / Ghế": "💺", "Phần mềm / OTA": "⬇️", "Phanh / Treo / Lái": "🛑", "Pin / Sạc": "🔋", "Thân vỏ / Sơn": "🚘"};
 
 function errChips() {
   const cnt = (f) => ERRS.filter(e => (EF.tips || !isTip(e)) && f(e)).length;
@@ -80,7 +94,7 @@ function errChips() {
   $("#est").innerHTML = sChips;
   $("#egr").innerHTML = gChips;
   $("#est").querySelectorAll("button").forEach(b => b.onclick = () => { EF.status = b.dataset.st; errChips(); errList(); });
-  $("#egr").querySelectorAll("button").forEach(b => b.onclick = () => { EF.group = b.dataset.g; errChips(); errList(); });
+  $("#egr").querySelectorAll("button").forEach(b => b.onclick = () => { location.hash = "#/errors" + (b.dataset.g ? "/" + encodeURIComponent(b.dataset.g) : ""); });
 }
 
 function errorsBanner() {
@@ -89,9 +103,11 @@ function errorsBanner() {
   return `<a class="ebanner" href="#/errors"><span class="ebi">🛠️</span><span class="ebt"><b>Lỗi thường gặp & cách khắc phục</b><small>${ERRS.length} lỗi chủ xe VF 8 All New đã báo · tìm theo triệu chứng</small></span><span class="ebg">›</span></a>`;
 }
 
-function errorsView() {
-  app.innerHTML = `<a class="back" href="#/">‹ Trang chủ</a>
-    <header class="ehero"><span>🛠️</span><div><h1>Lỗi thường gặp</h1><p>Chủ xe VF 8 All New đã gặp gì và xử lý ra sao</p></div></header>
+function errorsView(group = "") {
+  if (group !== EF.group) EF.status = "";
+  EF.group = ERRS.some(e => e.group === group) ? group : "";
+  app.innerHTML = `<a class="back" href="${EF.group ? "#/errors" : "#/"}">‹ ${EF.group ? "Mọi nhóm lỗi" : "Trang chủ"}</a>
+    <h1 class="ph">${EF.group ? esc(EF.group) : "Lỗi thường gặp"}</h1>
     ${errDisclaimer()}
     <div class="esearch"><input id="eq" type="search" placeholder="Tìm theo triệu chứng: màn hình, cửa hậu, sạc…" value="${esc(EF.q)}" aria-label="Tìm lỗi" autocomplete="off"></div>
     <div class="frow" id="est"></div>
@@ -103,6 +119,7 @@ function errorsView() {
   $("#etip").onchange = e => { EF.tips = e.target.checked; errChips(); errList(); };
   errChips();
   errList();
+  const on = $("#egr .on"); if (on && EF.group) $("#egr").scrollLeft = on.offsetLeft - 16;
   window.scrollTo(0, 0);
 }
 
